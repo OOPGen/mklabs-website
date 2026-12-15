@@ -25,24 +25,24 @@ export default function ProductDetail() {
   return (
     <>
       {/* ---------------------------------------------------------- HERO */}
-      {/* -mt-20 lets the dark hero run up behind the floating bar */}
-      <header className="relative -mt-20 overflow-hidden bg-void px-5 pb-14 pt-32 text-lavender sm:px-8 sm:pb-20 sm:pt-36 short:pb-10 short:pt-24">
+      {/* -mt-20 lets the header run up behind the floating bar */}
+      <header className="relative -mt-20 overflow-hidden bg-paper px-5 pb-14 pt-32 text-night dark:bg-void dark:text-lavender sm:px-8 sm:pb-20 sm:pt-36 short:pb-10 short:pt-24">
         <AmbientOffice intensity="strong" src={product.clientImage} priority />
 
         <Container className="relative">
-          <Reveal as="nav" className="flex items-center gap-2 text-sm text-lavender/50">
-            <Link to="/products" className="-my-3 -ml-2 inline-flex min-h-[44px] items-center px-2 transition-colors hover:text-lavender">
+          <Reveal as="nav" className="flex items-center gap-2 text-sm text-night/55 dark:text-lavender/50">
+            <Link to="/products" className="-my-3 -ml-2 inline-flex min-h-[44px] items-center px-2 transition-colors hover:text-night dark:hover:text-lavender">
               Products
             </Link>
             <span>/</span>
-            <span className="text-lavender/80">{product.name}</span>
+            <span className="text-night/80 dark:text-lavender/80">{product.name}</span>
           </Reveal>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Reveal className="flex items-center gap-3">
                 <Logo src={product.logo} size="md" loading="eager" />
-                <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-lilac">
+                <span className="rounded-full border border-purple/15 bg-purple/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-purple dark:border-white/15 dark:bg-white/5 dark:text-lilac">
                   {product.category}
                 </span>
               </Reveal>
@@ -55,7 +55,7 @@ export default function ProductDetail() {
                 {product.tagline}
               </Reveal>
 
-              <Reveal as="p" delay={160} className="mt-5 text-base leading-relaxed text-lavender/70 sm:text-lg">
+              <Reveal as="p" delay={160} className="mt-5 text-base leading-relaxed text-night/70 dark:text-lavender/70 sm:text-lg">
                 {product.summary}
               </Reveal>
 
@@ -72,8 +72,8 @@ export default function ProductDetail() {
                 </Magnetic>
               </Reveal>
 
-              <Reveal as="p" delay={300} className="mt-5 text-sm text-lavender/60">
-                <span className="text-lg font-bold text-white">{product.price.amount}</span> {product.price.per} ·{' '}
+              <Reveal as="p" delay={300} className="mt-5 text-sm text-night/60 dark:text-lavender/60">
+                <span className="text-lg font-bold text-night dark:text-white">{product.price.amount}</span> {product.price.per} ·{' '}
                 {product.price.points[0]} · part of {platform.name}
               </Reveal>
             </div>
@@ -182,7 +182,7 @@ export default function ProductDetail() {
               </ul>
             </div>
 
-            <Reveal className="logo-border rounded-3xl p-6 text-white [--fill:#08071A] sm:p-8">
+            <Reveal className="dark logo-border rounded-3xl p-6 text-white [--fill:#08071A] sm:p-8">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-lilac">Price</span>
               <p className="mt-3">
                 <span className="text-5xl font-bold tracking-tight">{product.price.amount}</span>{' '}

@@ -12,7 +12,7 @@ export default function ClientGallery() {
   const product = products[active]
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/12 bg-white/5">
+    <div className="dark overflow-hidden rounded-3xl border border-white/12 bg-void-2 text-lavender">
       {/* tabs — scroll sideways on a phone rather than wrapping into a mess */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-white/10 p-2" role="tablist">
         {products.map((item, index) => (

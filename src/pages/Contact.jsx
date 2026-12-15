@@ -7,12 +7,11 @@ import Section, { Container, SectionHead } from '../components/Section.jsx'
 export default function Contact() {
   return (
     <>
-      {/* -mt-20 lets the dark hero run up behind the floating bar */}
-      <header className="relative -mt-20 overflow-hidden bg-void px-5 pb-16 pt-32 text-lavender sm:px-8 sm:pb-20 sm:pt-36 short:pb-10 short:pt-24">
+      {/* -mt-20 lets the header run up behind the floating bar */}
+      <header className="relative -mt-20 overflow-hidden bg-paper px-5 pb-16 pt-32 text-night dark:bg-void dark:text-lavender sm:px-8 sm:pb-20 sm:pt-36 short:pb-10 short:pt-24">
         <AmbientOffice intensity="strong" priority />
         <Container className="relative">
           <SectionHead
-            tone="dark"
             level="h1"
             kicker="Contact MKLabs · Bulawayo, Zimbabwe"
             title={<>Let&apos;s build <span className="logo-gradient-text">something better.</span></>}

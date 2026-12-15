@@ -14,8 +14,10 @@ const variants = {
   whatsapp: 'bg-whatsapp text-white shadow-lg shadow-whatsapp/30 hover:shadow-xl hover:brightness-110',
   // same as solid, with a stronger glow for dark sections
   brand: 'logo-gradient text-white shadow-lg shadow-violet/35 hover:shadow-xl hover:shadow-violet/45',
-  // quiet partner to `brand` on dark sections
-  glass: 'border border-white/15 bg-white/5 text-white hover:bg-white/10',
+  // quiet partner to `brand`: frosted white by day, smoked glass by night
+  glass:
+    'border border-night/15 bg-white/70 text-night hover:bg-white ' +
+    'dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10',
 }
 
 /**

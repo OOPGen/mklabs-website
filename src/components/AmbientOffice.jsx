@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import useReducedMotion from './useReducedMotion.js'
 
 /**
- * Blurred office scenery behind dark sections.
+ * Blurred office scenery behind the page headers — misted pale by day, smoked
+ * dark by night.
  *
  * MKLabs client photography — glass-walled boardroom, classroom, retail
  * counter — pushed far out of focus so it reads as ambience rather than a
@@ -48,7 +49,7 @@ export default function AmbientOffice({
     return () => clearInterval(timer)
   }, [cycle, reduced, interval])
 
-  const scrim = intensity === 'strong' ? 'bg-void/78' : 'bg-void/58'
+  const scrim = intensity === 'strong' ? 'bg-paper/85 dark:bg-void/78' : 'bg-paper/70 dark:bg-void/58'
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -72,9 +73,9 @@ export default function AmbientOffice({
       {/* scrim — keeps every headline readable over a busy photo */}
       <div className={`absolute inset-0 ${scrim}`} />
       {/* anchors the top behind the nav and blends the bottom into the next section */}
-      <div className="absolute inset-0 bg-gradient-to-b from-void/80 via-transparent to-void" />
+      <div className="absolute inset-0 bg-gradient-to-b from-paper/80 via-transparent to-paper dark:from-void/80 dark:to-void" />
       {/* extra shade on the left, where the copy sits */}
-      <div className="absolute inset-0 bg-gradient-to-r from-void/85 via-void/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-paper/85 via-paper/10 to-transparent dark:from-void/85 dark:via-void/10" />
 
       {/* the logo's light: cyan from the bottom left, magenta from the top right,
           and faint lines at the angle of its strokes */}

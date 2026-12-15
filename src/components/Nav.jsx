@@ -73,11 +73,15 @@ export default function Nav() {
   /* the active page gets the logo's gradient as a short bar under its label */
   const navLinkClass = ({ isActive }) =>
     `relative flex min-h-[44px] items-center px-3.5 text-sm font-medium transition-colors after:absolute after:inset-x-3.5 after:bottom-1.5 after:h-0.5 after:rounded-full after:transition-opacity ${
-      isActive ? 'text-white after:logo-gradient after:opacity-100' : 'text-white/70 after:opacity-0 hover:text-white'
+      isActive
+        ? 'text-night after:logo-gradient after:opacity-100 dark:text-white'
+        : 'text-night/65 after:opacity-0 hover:text-night dark:text-white/70 dark:hover:text-white'
     }`
 
-  /* every page opens on a dark hero, so the bar can start clear and let it
-     show through; it turns to glass once there is content to scroll under.
+  /* every page opens on a full-width header, so the bar can start clear and
+     let it show through; it turns to glass once there is content to scroll
+     under — pale by day, dark by night. While the phone menu is open the bar
+     sits on the menu's dark sheet, so it takes the night styling then.
      The dashboard has no hero, so there it is glass from the start. */
   const clear = !scrolled && !menuOpen && location.pathname !== '/admin'
 
@@ -85,9 +89,11 @@ export default function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+          menuOpen ? 'dark' : ''
+        } ${
           clear
             ? 'border-b border-transparent bg-transparent'
-            : 'border-b border-white/10 bg-void/92 shadow-2xl shadow-black/40 backdrop-blur-xl'
+            : 'border-b border-night/10 bg-paper/90 shadow-lg shadow-night/5 backdrop-blur-xl dark:border-white/10 dark:bg-void/92 dark:shadow-2xl dark:shadow-black/40'
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-5 sm:px-8 lg:px-10">
@@ -100,7 +106,7 @@ export default function Nav() {
               height={40}
               className="h-10 w-10 rounded-[22%]"
             />
-            <span className="text-[19px] font-bold tracking-tight text-white">MKLabs</span>
+            <span className="text-[19px] font-bold tracking-tight text-night dark:text-white">MKLabs</span>
           </Link>
 
           {/* desktop links */}
@@ -118,8 +124,10 @@ export default function Nav() {
                 onClick={() => setProductsOpen((open) => !open)}
                 aria-expanded={productsOpen}
                 aria-haspopup="true"
-                className={`flex min-h-[44px] items-center gap-1.5 px-3.5 text-sm font-medium transition-colors hover:text-white ${
-                  productsOpen || location.pathname.startsWith('/products') ? 'text-white' : 'text-white/70'
+                className={`flex min-h-[44px] items-center gap-1.5 px-3.5 text-sm font-medium transition-colors hover:text-night dark:hover:text-white ${
+                  productsOpen || location.pathname.startsWith('/products')
+                    ? 'text-night dark:text-white'
+                    : 'text-night/65 dark:text-white/70'
                 }`}
               >
                 Products
@@ -127,7 +135,7 @@ export default function Nav() {
               </button>
 
               {productsOpen && (
-                <div className="logo-border absolute left-1/2 top-full mt-4 w-80 -translate-x-1/2 overflow-hidden rounded-2xl p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl [--fill:rgba(5,4,15,0.96)]">
+                <div className="dark logo-border absolute left-1/2 top-full mt-4 w-80 -translate-x-1/2 overflow-hidden rounded-2xl p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl [--fill:rgba(5,4,15,0.96)]">
                   {products.map((product) => (
                     <Link
                       key={product.slug}
@@ -177,7 +185,7 @@ export default function Nav() {
             <Magnetic className="max-sm:hidden!">
               <Link
                 to="/contact"
-                className="logo-border hidden min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-shadow hover:shadow-lg hover:shadow-violet/30 sm:inline-flex [--fill:rgba(5,4,15,0.55)]"
+                className="logo-border hidden min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-night transition-shadow hover:shadow-lg hover:shadow-violet/30 sm:inline-flex [--fill:rgba(255,255,255,0.75)] dark:text-white dark:[--fill:rgba(5,4,15,0.55)]"
               >
                 Get started
                 <Icon name="arrow" className="h-4 w-4" />
@@ -189,7 +197,7 @@ export default function Nav() {
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border border-night/15 text-night transition-colors hover:bg-night/5 lg:hidden dark:border-white/15 dark:text-white dark:hover:bg-white/10"
             >
               <Icon name={menuOpen ? 'close' : 'menu'} className="h-5 w-5" />
             </button>
@@ -199,7 +207,7 @@ export default function Nav() {
 
       {/* mobile sheet */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-void px-6 pb-10 pt-24 text-white transition-transform duration-400 lg:hidden ${
+        className={`dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-void px-6 pb-10 pt-24 text-white transition-transform duration-400 lg:hidden ${
           menuOpen ? 'translate-y-0' : 'pointer-events-none -translate-y-full'
         }`}
         aria-hidden={!menuOpen}
