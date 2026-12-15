@@ -11,8 +11,8 @@ describe('product colours', () => {
     for (const p of products) expect(palette, `${p.name} accent ${p.accent}`).toContain(p.accent.toUpperCase())
   })
 
-  it('POS, Accounting and School use purple, midnight and corn', () => {
+  it('POS, Accounting and School use purple (teal), midnight and corn', () => {
     const accent = Object.fromEntries(products.map((p) => [p.slug, p.accent]))
-    expect([accent.pos, accent.accounting, accent.school]).toEqual(['#6A3BEF', '#0F1A4A', '#12A1FF'])
+    expect([accent.pos, accent.accounting, accent.school]).toEqual(['#0F766E', '#0F1A4A', '#22B8CF'])
   })
 })

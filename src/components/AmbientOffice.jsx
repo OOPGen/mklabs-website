@@ -79,8 +79,8 @@ export default function AmbientOffice({
 
       {/* the logo's light: cyan from the bottom left, magenta from the top right,
           and faint lines at the angle of its strokes */}
-      <div className="orb-a absolute -bottom-[35%] -left-[12%] h-[min(640px,100vw)] w-[min(640px,100vw)] rounded-full bg-[radial-gradient(circle,rgba(18,161,255,0.26),transparent_68%)] blur-3xl" />
-      <div className="orb-b absolute -right-[10%] -top-[40%] h-[min(680px,105vw)] w-[min(680px,105vw)] rounded-full bg-[radial-gradient(circle,rgba(204,97,252,0.24),transparent_68%)] blur-3xl" />
+      <div className="orb-a absolute -bottom-[35%] -left-[12%] h-[min(640px,100vw)] w-[min(640px,100vw)] rounded-full bg-[radial-gradient(circle,rgba(34,184,207,0.26),transparent_68%)] blur-3xl" />
+      <div className="orb-b absolute -right-[10%] -top-[40%] h-[min(680px,105vw)] w-[min(680px,105vw)] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.24),transparent_68%)] blur-3xl" />
       <div className="logo-slant absolute inset-0" />
     </div>
   )

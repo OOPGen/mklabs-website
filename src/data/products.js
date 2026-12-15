@@ -41,7 +41,7 @@ export const products = [
     category: 'Point of sale & stock',
     icon: '🛒',
     logo: '/logo-pos.webp',
-    accent: '#6A3BEF', // brand purple - the logo's violet
+    accent: '#0F766E', // brand teal
     tagline: 'The till, the stockroom and the books. Even offline.',
     // search: the phrase people type, and this page's title and description
     seo: {
@@ -150,7 +150,7 @@ export const products = [
     category: 'School management',
     icon: '🎓',
     logo: '/logo-school.webp',
-    accent: '#12A1FF', // brand corn - the logo's cyan
+    accent: '#22B8CF', // brand corn - the accent cyan
     tagline: 'Fees, registers and report cards. Parents in the loop.',
     // search: the phrase people type, and this page's title and description
     seo: {

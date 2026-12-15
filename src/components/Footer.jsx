@@ -13,7 +13,7 @@ export default function Footer() {
       {/* a hairline in the logo's gradient along the top edge */}
       <div className="logo-gradient absolute inset-x-0 top-0 h-px opacity-60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-72 w-[min(900px,120vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(116,67,247,0.14),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-72 w-[min(900px,120vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.14),transparent_70%)] blur-3xl"
         aria-hidden="true"
       />
 
