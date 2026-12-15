@@ -15,16 +15,16 @@ import Promotions from '../components/Promotions.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Container } from '../components/Section.jsx'
 import Magnetic from '../components/Magnetic.jsx'
-import MouseClimber from '../components/MouseClimber.jsx'
+import HeroStairs from '../components/HeroStairs.jsx'
 
 const pos = getProduct('pos')
 
 /* the glass cards floating around the hero illustration — each one names
    something MKLabs really does */
 const heroCards = [
-  { icon: 'devices', title: platform.name, sub: 'POS · Accounting · Schools', position: 'left-0 top-[10%] sm:-left-6', delay: '0s' },
-  { icon: 'offline', title: 'Back online', sub: 'Every sale synced', position: 'max-sm:hidden bottom-[16%] left-0 sm:-left-8', delay: '-2.5s' },
-  { icon: 'headset', title: 'Trained and supported', sub: 'By a team in Bulawayo', position: 'max-sm:hidden bottom-0 right-0 sm:-right-4', delay: '-5s' },
+  { icon: 'devices', title: platform.name, sub: 'POS · Accounting · Schools', position: 'left-2 top-[8%] sm:-left-10', delay: '0s' },
+  { icon: 'offline', title: 'Back online', sub: 'Every sale synced', position: 'max-sm:hidden bottom-[18%] -left-12', delay: '-2.5s' },
+  { icon: 'headset', title: 'Trained and supported', sub: 'By a team in Bulawayo', position: 'max-sm:hidden bottom-[6%] -right-10', delay: '-5s' },
 ]
 
 /* the four services the hero strip leads with; the full six follow below */
@@ -153,12 +153,16 @@ export default function Home() {
             </Reveal>
           </div>
 
-          {/* the illustration: a climber scaling a giant mouse — the future,
-              one step at a time — with what MKLabs does floating beside it */}
-          <Reveal delay={200} direction="zoom" className="relative mx-auto w-full max-w-[420px] wide:max-w-[540px]">
-            <div className="pointer-events-none absolute left-1/2 top-[47%] aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-1/2 top-[47%] aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10" aria-hidden="true" />
-            <MouseClimber className="relative w-full" />
+          {/* the picture: the giant mouse with its staircase, someone walking up
+              into the light — the future, one step at a time — framed as a
+              card, with what MKLabs does floating beside it */}
+          <Reveal delay={200} direction="zoom" className="relative mx-auto w-full max-w-[420px] wide:max-w-[500px]">
+            <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(116,67,247,0.35),transparent_65%)] blur-2xl" aria-hidden="true" />
+            <div className="relative rounded-[30px] bg-gradient-to-br from-cyan/70 via-violet/40 to-magenta/70 p-px shadow-[0_40px_120px_-30px_rgba(116,67,247,0.6)]">
+              <HeroStairs className="aspect-[4/5] rounded-[29px] bg-[#01061f] short:aspect-[5/4]" />
+              {/* the frame's bottom edge sinks into the page */}
+              <div className="pointer-events-none absolute inset-x-px bottom-px h-1/4 rounded-b-[29px] bg-gradient-to-t from-[#01061f]/70 to-transparent" aria-hidden="true" />
+            </div>
             {heroCards.map((card) => (
               <div
                 key={card.title}

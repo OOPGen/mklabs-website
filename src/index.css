@@ -220,21 +220,8 @@
 }
 .scroll-cue-light { animation: scroll-cue 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
 
-/* the hero illustration (MouseClimber.jsx): light running along the mouse
-   cable, and the scroll wheel glowing */
-@keyframes mc-pulse {
-  from { stroke-dashoffset: 296; }
-  to   { stroke-dashoffset: 0; }
-}
-.mc-pulse { animation: mc-pulse 2.6s linear infinite; }
-@keyframes mc-wheel {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.5; }
-}
-.mc-wheel { animation: mc-wheel 2.6s ease-in-out infinite; }
-
 @media (prefers-reduced-motion: reduce) {
-  .scroll-cue-light, .mc-pulse, .mc-wheel { animation: none !important; }
+  .scroll-cue-light { animation: none !important; }
   .scroll-cue-light { transform: translate3d(0, 80%, 0); }
 }
 

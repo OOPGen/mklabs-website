@@ -464,11 +464,14 @@ site uses cut-outs of it with the black corners removed:
 (top bar, footer, cards). The favicons, app icons and `og-image.jpg` link
 preview are all made from it too.
 
-The home page hero is drawn in code, not a picture: `src/components/MouseClimber.jsx`
-animates a climber scaling a giant mouse and planting a flag on top (a still
-frame under Reduce Motion). The earlier hero photo, the mouse with the glowing
-portal and stairs, is kept at `brand/hero-portal-original.png` and
-`public/hero-portal*.webp` but no page uses it now.
+The home page hero picture is the mouse with the glowing portal and stairs,
+`brand/hero-portal-original.png` (1024×1536). The site serves a copy with the
+person on the stairs painted out, `brand/hero-portal-empty-stairs.png`, as
+`public/hero-stairs.webp`, `hero-stairs-768.webp` and `hero-stairs-640.webp`;
+`src/components/HeroStairs.jsx` then animates a figure walking up the stairs
+into the light, drawn over the photo in its own pixel coordinates. If the
+picture is replaced, update the stair line (`FROM`/`TO`) in that file too. The
+older `public/hero-portal*.webp` files are no longer used.
 
 Its colours are theme tokens, and every page is built from them:
 
