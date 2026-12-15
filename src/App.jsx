@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
-import WhatsAppFab from './components/WhatsAppFab.jsx'
+import FloatingActions from './components/FloatingActions.jsx'
 import useSeo from './components/useSeo.js'
 import { retiredProducts } from './data/products.js'
 import { trackPageView } from './analytics.js'
@@ -85,7 +85,7 @@ export default function App() {
       <RouteEffects />
       <MainSite />
       <Footer />
-      <WhatsAppFab />
+      <FloatingActions />
     </>
   )
 }
