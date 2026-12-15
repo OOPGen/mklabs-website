@@ -15,8 +15,17 @@ import Promotions from '../components/Promotions.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Container } from '../components/Section.jsx'
 import Magnetic from '../components/Magnetic.jsx'
+import MouseClimber from '../components/MouseClimber.jsx'
 
 const pos = getProduct('pos')
+
+/* the glass cards floating around the hero illustration — each one names
+   something MKLabs really does */
+const heroCards = [
+  { icon: 'devices', title: platform.name, sub: 'POS · Accounting · Schools', position: 'left-0 top-[10%] sm:-left-6', delay: '0s' },
+  { icon: 'offline', title: 'Back online', sub: 'Every sale synced', position: 'max-sm:hidden bottom-[16%] left-0 sm:-left-8', delay: '-2.5s' },
+  { icon: 'headset', title: 'Trained and supported', sub: 'By a team in Bulawayo', position: 'max-sm:hidden bottom-0 right-0 sm:-right-4', delay: '-5s' },
+]
 
 /* the four services the hero strip leads with; the full six follow below */
 const highlighted = ['software', 'web', 'cloud', 'support'].map((id) => services.find((service) => service.id === id))
@@ -86,39 +95,21 @@ export default function Home() {
        whatever theme the rest of the site is showing. */
     <div className="dark bg-void text-lavender">
       {/* ---------------------------------------------------------- HERO */}
-      {/* -mt-20 lets the picture run up behind the clear top bar */}
+      {/* -mt-20 lets the backdrop run up behind the clear top bar */}
       <header className="relative -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-[#01061f] text-white">
-        {/* the picture: full-bleed behind the text on a phone, the right-hand
-            two-thirds on a wide screen, always fading into black at its edges */}
+        {/* the backdrop: a dot grid fading out around the illustration, the
+            logo's colours as soft light, and the bottom sinking into the page */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <img
-            src="/hero-portal.webp"
-            srcSet="/hero-portal-640.webp 640w, /hero-portal-768.webp 768w, /hero-portal.webp 1024w"
-            sizes="(min-width: 1024px) 64vw, (orientation: landscape) and (min-width: 640px) 64vw, 100vw"
-            alt=""
-            width={1024}
-            height={1536}
-            fetchPriority="high"
-            decoding="async"
-            className="hero-in absolute right-0 top-[-9svh] h-[68svh] w-full object-cover object-[45%_30%] wide:top-0 wide:h-full wide:w-[64%] wide:object-[46%_42%]"
-          />
-          {/* phone: the picture fades out beneath the doorway, where the words begin */}
-          <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent to-[#01061f] wide:hidden" />
-          {/* desktop: the picture's left edge melts into the black beside it */}
-          <div className="absolute inset-y-0 left-[36%] hidden w-[24%] bg-gradient-to-r from-[#01061f] to-transparent wide:block" />
-          {/* below laptop width the words overlap the picture more, so shade it further */}
-          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-[#01061f] via-[#01061f]/80 to-transparent wide:block lg:hidden" />
-          {/* the top stays dark under the clear bar */}
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(163,139,255,0.18)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_55%_at_70%_50%,#000_25%,transparent_75%)]" />
+          <div className="logo-slant absolute inset-0 opacity-60" />
+          <div className="orb-a absolute -bottom-[20%] -left-[15%] h-[min(640px,110vw)] w-[min(640px,110vw)] rounded-full bg-[radial-gradient(circle,rgba(116,67,247,0.24),transparent_68%)] blur-3xl" />
+          <div className="absolute right-[-12%] top-[8%] h-[min(620px,90vw)] w-[min(620px,90vw)] rounded-full bg-[radial-gradient(circle,rgba(18,161,255,0.16),transparent_65%)] blur-3xl" />
+          <div className="absolute bottom-[10%] right-[8%] h-[min(420px,70vw)] w-[min(420px,70vw)] rounded-full bg-[radial-gradient(circle,rgba(204,97,252,0.16),transparent_68%)] blur-3xl" />
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#01061f]/80 to-transparent" />
-          {/* every size: the bottom sinks into the page */}
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-void to-transparent" />
-          {/* the picture's pink-violet floor glow, carried on past its edge */}
-          <div className="absolute -bottom-[10%] right-[-10%] hidden h-[min(560px,60vw)] w-[min(560px,60vw)] rounded-full bg-[radial-gradient(circle,rgba(204,97,252,0.16),transparent_68%)] blur-3xl wide:block" />
-          {/* a trace of the logo's colour behind the words */}
-          <div className="orb-a absolute -bottom-[20%] -left-[15%] h-[min(640px,110vw)] w-[min(640px,110vw)] rounded-full bg-[radial-gradient(circle,rgba(116,67,247,0.22),transparent_68%)] blur-3xl" />
         </div>
 
-        <Container className="relative flex flex-1 flex-col justify-end pb-10 pt-[38svh] wide:justify-center wide:pt-32 short:pb-6 short:pt-24 lg:pb-16">
+        <Container className="relative grid flex-1 items-center gap-6 pb-10 pt-28 wide:grid-cols-[1.08fr_1fr] wide:gap-4 wide:pt-32 short:pb-6 short:pt-24 lg:pb-12">
           <div className="max-w-2xl">
             <Reveal
               as="span"
@@ -131,7 +122,7 @@ export default function Home() {
             <Reveal
               as="h1"
               delay={80}
-              className="mt-6 text-[40px] font-bold leading-[1.02] tracking-[-0.02em] max-[359px]:text-[34px] sm:text-6xl lg:text-[80px] short:mt-4 short:text-[40px]"
+              className="mt-6 text-[40px] font-bold leading-[1.02] tracking-[-0.02em] max-[359px]:text-[34px] sm:text-6xl lg:text-[76px] short:mt-4 short:text-[40px]"
             >
               {/* what the page is, for search engines and screen readers; the
                   headline carries it for everyone else */}
@@ -156,18 +147,36 @@ export default function Home() {
                 </Button>
               </Magnetic>
             </Reveal>
+
+            <Reveal delay={400} className="mt-12 hidden lg:block short:hidden">
+              <ScrollCue />
+            </Reveal>
           </div>
 
-          <Reveal delay={400} className="mt-12 lg:hidden short:hidden">
-            <ScrollCue />
+          {/* the illustration: a climber scaling a giant mouse — the future,
+              one step at a time — with what MKLabs does floating beside it */}
+          <Reveal delay={200} direction="zoom" className="relative mx-auto w-full max-w-[420px] wide:max-w-[540px]">
+            <div className="pointer-events-none absolute left-1/2 top-[47%] aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
+            <div className="pointer-events-none absolute left-1/2 top-[47%] aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10" aria-hidden="true" />
+            <MouseClimber className="relative w-full" />
+            {heroCards.map((card) => (
+              <div
+                key={card.title}
+                aria-hidden="true"
+                style={{ animationDelay: card.delay }}
+                className={`float glass absolute flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0C0A1E]/70 py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/50 ${card.position}`}
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.06] text-cyan">
+                  <Icon name={card.icon} className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-[13px] font-semibold text-white">{card.title}</span>
+                  <span className="block text-[11px] text-white/55">{card.sub}</span>
+                </span>
+              </div>
+            ))}
           </Reveal>
         </Container>
-
-        {/* on a wide screen the cue sits at the right edge of the picture, on the
-            dark body of the mouse — clear of the lit staircase */}
-        <Reveal delay={600} className="absolute bottom-40 right-8 hidden lg:block xl:right-14">
-          <ScrollCue />
-        </Reveal>
 
         {/* what MKLabs does, at a glance — anchors the bottom of the hero */}
         <Container className="relative pb-8">
