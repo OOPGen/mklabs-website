@@ -45,7 +45,7 @@
   /* neutral surfaces */
   --color-ink: #07061A;
   --color-ink-2: #0E0C22;
-  --color-paper: #FBFAFF;
+  --color-paper: #EAF4FF; /* day-mode background: ice blue */
 
   --radius-card: 20px;
   --radius-pill: 999px;
