@@ -12,7 +12,7 @@ import useTheme from './useTheme.js'
  *   deliberately carry no WhatsApp button of their own, so there is never a
  *   second one competing with it. It opens the channel MKLabs actually
  *   answers on.
- * - Night mode — the same switch as the one in the top bar, always in reach.
+ * - Night mode — the site's one theme switch (the top bar has none).
  * - Back to top — shows once the page has been scrolled, and its ring fills
  *   as the visitor reads further down.
  */

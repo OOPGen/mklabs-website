@@ -7,7 +7,6 @@ import Button from './Button.jsx'
 import Icon from './Icon.jsx'
 import Logo from './Logo.jsx'
 import SocialLinks from './SocialLinks.jsx'
-import useTheme from './useTheme.js'
 import Magnetic from './Magnetic.jsx'
 
 const links = [
@@ -22,7 +21,6 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [productsOpen, setProductsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [dark, toggleTheme] = useTheme()
   const dropdownRef = useRef(null)
   const location = useLocation()
 
@@ -175,15 +173,6 @@ export default function Nav() {
 
           {/* actions */}
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="grid h-11 w-11 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <Icon name={dark ? 'sun' : 'moon'} className="h-5 w-5" />
-            </button>
-
             {/* max-sm:hidden! — the wrapper's own inline display would otherwise leave an empty gap on a phone */}
             <Magnetic className="max-sm:hidden!">
               <Link
