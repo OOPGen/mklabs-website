@@ -63,14 +63,14 @@ function ScrollCue({ className = '' }) {
   return (
     <a
       href="#services"
-      className={`group inline-flex items-center gap-5 text-white/80 transition-colors hover:text-white ${className}`}
+      className={`group inline-flex items-center gap-5 text-night/80 transition-colors hover:text-night dark:text-white/80 dark:hover:text-white ${className}`}
     >
-      <span className="relative block h-14 w-px overflow-hidden bg-white/15" aria-hidden="true">
+      <span className="relative block h-14 w-px overflow-hidden bg-night/15 dark:bg-white/15" aria-hidden="true">
         <span className="scroll-cue-light absolute left-0 top-0 block h-6 w-px bg-gradient-to-b from-transparent via-cyan to-transparent" />
       </span>
       <span>
         <span className="block text-3xl font-normal tracking-[0.32em] sm:text-4xl">SCROLL.</span>
-        <span className="mt-2 block text-sm tracking-wide text-white/55 transition-colors group-hover:text-white/75">
+        <span className="mt-2 block text-sm tracking-wide text-night/55 transition-colors group-hover:text-night/75 dark:text-white/55 dark:group-hover:text-white/75">
           The future moves one step at a time.
         </span>
         <span className="sr-only"> Go to what we do.</span>
@@ -81,15 +81,14 @@ function ScrollCue({ className = '' }) {
 
 export default function Home() {
   return (
-    /* The homepage is designed dark from end to end, like the picture it opens
-       on — `dark` switches every shared component inside to its dark styling,
-       whatever theme the rest of the site is showing. */
-    <div className="dark bg-void text-lavender">
+    /* Follows the site's theme: pale by day, the logo's black by night. The
+       platform and closing cards stay dark in both, as feature panels. */
+    <div className="bg-paper text-night dark:bg-void dark:text-lavender">
       {/* ---------------------------------------------------------- HERO */}
       {/* -mt-20 lets the picture run up behind the clear top bar */}
-      <header className="relative -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-[#01061f] text-white">
+      <header className="relative -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-paper text-night dark:bg-[#01061f] dark:text-white">
         {/* the picture: full-bleed behind the text on a phone, the right-hand
-            two-thirds on a wide screen, always fading into black at its edges */}
+            two-thirds on a wide screen, always fading into the page colour at its edges */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <img
             src="/hero-portal.webp"
@@ -103,15 +102,15 @@ export default function Home() {
             className="hero-in absolute right-0 top-[-9svh] h-[68svh] w-full object-cover object-[45%_30%] wide:top-0 wide:h-full wide:w-[64%] wide:object-[46%_42%]"
           />
           {/* phone: the picture fades out beneath the doorway, where the words begin */}
-          <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent to-[#01061f] wide:hidden" />
-          {/* desktop: the picture's left edge melts into the black beside it */}
-          <div className="absolute inset-y-0 left-[36%] hidden w-[24%] bg-gradient-to-r from-[#01061f] to-transparent wide:block" />
+          <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent via-paper/90 via-70% to-paper wide:hidden dark:via-[#01061f]/50 dark:via-50% dark:to-[#01061f]" />
+          {/* desktop: the picture's left edge melts into the page beside it */}
+          <div className="absolute inset-y-0 left-[36%] hidden w-[24%] bg-gradient-to-r from-paper to-transparent wide:block dark:from-[#01061f]" />
           {/* below laptop width the words overlap the picture more, so shade it further */}
-          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-[#01061f] via-[#01061f]/80 to-transparent wide:block lg:hidden" />
-          {/* the top stays dark under the clear bar */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#01061f]/80 to-transparent" />
+          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-paper via-paper/80 to-transparent wide:block lg:hidden dark:from-[#01061f] dark:via-[#01061f]/80" />
+          {/* the top stays calm under the clear bar */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-paper/80 to-transparent dark:from-[#01061f]/80" />
           {/* every size: the bottom sinks into the page */}
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-void to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-paper to-transparent dark:from-void" />
           {/* the picture's pink-violet floor glow, carried on past its edge */}
           <div className="absolute -bottom-[10%] right-[-10%] hidden h-[min(560px,60vw)] w-[min(560px,60vw)] rounded-full bg-[radial-gradient(circle,rgba(204,97,252,0.16),transparent_68%)] blur-3xl wide:block" />
           {/* a trace of the logo's colour behind the words */}
@@ -122,7 +121,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <Reveal
               as="span"
-              className="glass inline-flex items-center gap-2.5 rounded-full short:hidden border border-white/12 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-white/85"
+              className="glass inline-flex items-center gap-2.5 rounded-full short:hidden border border-night/10 bg-white/70 px-4 py-1.5 text-xs font-medium text-night/80 dark:border-white/12 dark:bg-white/[0.06] dark:text-white/85"
             >
               <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px] shadow-cyan" />
               Bulawayo · Available for new projects
@@ -139,7 +138,7 @@ export default function Home() {
               Technology that <span className="logo-gradient-text">moves your business</span> forward.
             </Reveal>
 
-            <Reveal as="p" delay={180} className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg short:mt-3 short:max-w-md short:text-sm">
+            <Reveal as="p" delay={180} className="mt-6 max-w-xl text-base leading-relaxed text-night/70 dark:text-white/70 sm:text-lg short:mt-3 short:max-w-md short:text-sm">
               MKLabs builds {platform.name} — point of sale, accounting and school management on one
               platform — plus the websites, networks and support behind them, for organisations across Zimbabwe.
             </Reveal>
@@ -164,8 +163,9 @@ export default function Home() {
         </Container>
 
         {/* on a wide screen the cue sits at the right edge of the picture, on the
-            dark body of the mouse — clear of the lit staircase */}
-        <Reveal delay={600} className="absolute bottom-40 right-8 hidden lg:block xl:right-14">
+            dark body of the mouse — clear of the lit staircase — so it keeps its
+            pale night styling in either theme */}
+        <Reveal delay={600} className="dark absolute bottom-40 right-8 hidden lg:block xl:right-14">
           <ScrollCue />
         </Reveal>
 
@@ -173,22 +173,22 @@ export default function Home() {
         <Container className="relative pb-8">
           <Reveal
             delay={320}
-            className="glass grid grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] lg:grid-cols-4"
+            className="glass grid grid-cols-2 overflow-hidden rounded-2xl border border-night/10 bg-white/80 shadow-xl shadow-night/5 lg:grid-cols-4 dark:border-white/10 dark:bg-white/[0.035] dark:shadow-none"
           >
             {highlighted.map((service, index) => (
               <Link
                 key={service.id}
                 to="/#services"
-                className={`group flex items-center gap-3.5 p-4 transition-colors hover:bg-white/[0.04] sm:p-5 ${
-                  index % 2 ? 'border-l border-white/10' : ''
-                } ${index > 1 ? 'border-t border-white/10 lg:border-t-0' : ''} ${index === 2 ? 'lg:border-l' : ''}`}
+                className={`group flex items-center gap-3.5 p-4 transition-colors hover:bg-night/[0.03] sm:p-5 dark:hover:bg-white/[0.04] ${
+                  index % 2 ? 'border-l border-night/10 dark:border-white/10' : ''
+                } ${index > 1 ? 'border-t border-night/10 lg:border-t-0 dark:border-white/10' : ''} ${index === 2 ? 'lg:border-l' : ''}`}
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-cyan transition-colors group-hover:text-magenta">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-night/10 bg-paper text-cyan transition-colors group-hover:text-magenta dark:border-white/10 dark:bg-white/[0.04]">
                   <Icon name={service.icon} className="h-5 w-5" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold leading-snug text-white">{service.title}</span>
-                  <span className="mt-0.5 hidden text-xs text-white/50 sm:block lg:hidden xl:block">{service.short}</span>
+                  <span className="block text-sm font-semibold leading-snug text-night dark:text-white">{service.title}</span>
+                  <span className="mt-0.5 hidden text-xs text-night/55 sm:block dark:text-white/50 lg:hidden xl:block">{service.short}</span>
                 </span>
               </Link>
             ))}
@@ -205,10 +205,10 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Eyebrow>What we do</Eyebrow>
-              <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-night dark:text-white sm:text-5xl">
                 Whatever you need <span className="logo-gradient-text">built, connected or supported.</span>
               </Reveal>
-              <Reveal as="p" delay={160} className="mt-5 max-w-md text-base leading-relaxed text-white/60 sm:text-lg">
+              <Reveal as="p" delay={160} className="mt-5 max-w-md text-base leading-relaxed text-night/65 dark:text-white/60 sm:text-lg">
                 We handle the whole job end to end — from the first conversation to training your staff.
               </Reveal>
               <Reveal delay={240} className="mt-8">
@@ -223,7 +223,7 @@ export default function Home() {
                 <Reveal
                   key={service.id}
                   delay={index * 60}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-violet/50 hover:bg-white/[0.05]"
+                  className="group relative overflow-hidden rounded-2xl border border-night/10 bg-white p-6 shadow-sm shadow-night/5 transition-colors duration-300 hover:border-violet/50 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:bg-white/[0.05]"
                 >
                   {/* a glow that wakes on hover */}
                   <span
@@ -233,8 +233,8 @@ export default function Home() {
                   <span className="logo-border relative grid h-12 w-12 place-items-center rounded-xl text-white [--fill:rgba(12,10,30,0.9)]">
                     <Icon name={service.icon} className="h-[22px] w-[22px]" strokeWidth={1.75} />
                   </span>
-                  <h3 className="relative mt-5 text-base font-semibold text-white">{service.title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-white/55">{service.blurb}</p>
+                  <h3 className="relative mt-5 text-base font-semibold text-night dark:text-white">{service.title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-night/65 dark:text-white/55">{service.blurb}</p>
                 </Reveal>
               ))}
             </div>
@@ -243,15 +243,15 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------- PRODUCTS */}
-      <section id="products" className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
+      <section id="products" className="relative overflow-hidden border-t border-night/[0.06] py-20 dark:border-white/[0.06] sm:py-28">
         <BrandGlow slant={false} />
         <Container className="relative">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow center>Our products</Eyebrow>
-            <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+            <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-night dark:text-white sm:text-5xl">
               Three systems, one platform, built for how <span className="logo-gradient-text">Zimbabwe actually works.</span>
             </Reveal>
-            <Reveal as="p" delay={160} className="mt-5 text-base leading-relaxed text-white/60 sm:text-lg">
+            <Reveal as="p" delay={160} className="mt-5 text-base leading-relaxed text-night/65 dark:text-white/60 sm:text-lg">
               Pick the one that matches your business and start a free trial on {platform.label}. Each has its own
               page with screens, features and prices — or book a demo on WhatsApp.
             </Reveal>
@@ -266,10 +266,10 @@ export default function Home() {
           </div>
 
           <div className="mt-20">
-            <Reveal as="h3" className="text-center text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <Reveal as="h3" className="text-center text-2xl font-bold tracking-tight text-night dark:text-white sm:text-3xl">
               See the software at work.
             </Reveal>
-            <Reveal as="p" delay={80} className="mx-auto mt-3 max-w-xl text-center text-white/55">
+            <Reveal as="p" delay={80} className="mx-auto mt-3 max-w-xl text-center text-night/60 dark:text-white/55">
               Tills, offices and classrooms — see where each system fits.
             </Reveal>
             <Reveal direction="zoom" delay={140} className="mt-10">
@@ -284,7 +284,7 @@ export default function Home() {
         <Container>
           <Reveal
             direction="zoom"
-            className="logo-border relative overflow-hidden rounded-[28px] p-6 [--fill:#08071A] sm:p-10 lg:p-12"
+            className="dark logo-border relative overflow-hidden rounded-[28px] p-6 text-lavender [--fill:#08071A] sm:p-10 lg:p-12"
           >
             <BrandGlow strength="strong" slant={false} />
 
@@ -345,15 +345,15 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------- WHY MKLABS */}
-      <section className="relative overflow-hidden border-t border-white/[0.06] py-20 sm:py-28">
+      <section className="relative overflow-hidden border-t border-night/[0.06] py-20 dark:border-white/[0.06] sm:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
               <Eyebrow>Why MKLabs</Eyebrow>
-              <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              <Reveal as="h2" delay={80} className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-night dark:text-white sm:text-5xl">
                 Local understanding. <span className="logo-gradient-text">Global standards.</span>
               </Reveal>
-              <Reveal as="p" delay={160} className="mt-5 max-w-md text-base leading-relaxed text-white/60 sm:text-lg">
+              <Reveal as="p" delay={160} className="mt-5 max-w-md text-base leading-relaxed text-night/65 dark:text-white/60 sm:text-lg">
                 {founder.bio[1]}
               </Reveal>
 
@@ -361,9 +361,9 @@ export default function Home() {
               <Reveal
                 as="figure"
                 delay={240}
-                className="mt-10 max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                className="mt-10 max-w-md rounded-2xl border border-night/10 bg-white p-6 shadow-sm shadow-night/5 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
               >
-                <blockquote className="text-lg font-medium leading-snug text-white">
+                <blockquote className="text-lg font-medium leading-snug text-night dark:text-white">
                   “{founder.belief}”
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-3">
@@ -371,8 +371,8 @@ export default function Home() {
                     {founder.initials}
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold text-white">{founder.name}</span>
-                    <span className="block text-xs text-white/50">{founder.role}</span>
+                    <span className="block text-sm font-semibold text-night dark:text-white">{founder.name}</span>
+                    <span className="block text-xs text-night/55 dark:text-white/50">{founder.role}</span>
                   </span>
                 </figcaption>
               </Reveal>
@@ -383,13 +383,13 @@ export default function Home() {
                 <Reveal
                   key={reason.title}
                   delay={index * 80}
-                  className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-6"
+                  className="rounded-2xl border border-night/10 bg-gradient-to-b from-white to-lavender/40 p-6 shadow-sm shadow-night/5 dark:border-white/10 dark:from-white/[0.05] dark:to-white/[0.015] dark:shadow-none"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-lavender/70 text-cyan dark:bg-white/[0.06]">
                     <Icon name={reason.icon} className="h-5 w-5" strokeWidth={1.75} />
                   </span>
-                  <h3 className="mt-5 text-base font-semibold text-white">{reason.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/55">{reason.body}</p>
+                  <h3 className="mt-5 text-base font-semibold text-night dark:text-white">{reason.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-night/65 dark:text-white/55">{reason.body}</p>
                 </Reveal>
               ))}
             </div>
@@ -402,7 +402,7 @@ export default function Home() {
         <Container>
           <Reveal
             direction="zoom"
-            className="logo-border relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-white [--fill:#05040F] sm:px-12 sm:py-24"
+            className="dark logo-border relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-white [--fill:#05040F] sm:px-12 sm:py-24"
           >
             <BrandGlow strength="strong" />
             <div className="relative">

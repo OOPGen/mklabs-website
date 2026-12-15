@@ -40,8 +40,8 @@ export default function Portfolio() {
   return (
     <>
       {/* ---------------------------------------------------------- INTRO */}
-      {/* -mt-20 lets the dark hero run up behind the floating bar */}
-      <header className="relative -mt-20 overflow-hidden bg-void px-5 pb-16 pt-32 text-lavender sm:px-8 sm:pb-24 sm:pt-36 short:pb-10 short:pt-24">
+      {/* -mt-20 lets the header run up behind the floating bar */}
+      <header className="relative -mt-20 overflow-hidden bg-paper px-5 pb-16 pt-32 text-night dark:bg-void dark:text-lavender sm:px-8 sm:pb-24 sm:pt-36 short:pb-10 short:pt-24">
         <BrandGlow strength="strong" />
         <Container className="relative">
           <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -49,7 +49,7 @@ export default function Portfolio() {
               {me.openToWork && (
                 <Reveal
                   as="span"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-lilac"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-purple/15 bg-purple/5 px-4 py-1.5 text-xs font-semibold text-purple dark:border-white/15 dark:bg-white/5 dark:text-lilac"
                 >
                   <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px] shadow-cyan" />
                   Open to new roles · {me.location}
@@ -63,11 +63,11 @@ export default function Portfolio() {
                 </span>
               </Reveal>
 
-              <Reveal as="p" delay={140} className="mt-4 text-sm font-semibold tracking-wide text-lavender/70 sm:text-base">
+              <Reveal as="p" delay={140} className="mt-4 text-sm font-semibold tracking-wide text-night/70 dark:text-lavender/70 sm:text-base">
                 {me.headline}
               </Reveal>
 
-              <Reveal as="p" delay={200} className="mt-6 max-w-xl text-base leading-relaxed text-lavender/75 sm:text-lg">
+              <Reveal as="p" delay={200} className="mt-6 max-w-xl text-base leading-relaxed text-night/75 dark:text-lavender/75 sm:text-lg">
                 {me.summary[0]}
               </Reveal>
 
@@ -99,10 +99,10 @@ export default function Portfolio() {
               <Reveal
                 key={item.label}
                 delay={index * 80}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4"
+                className="rounded-2xl border border-night/10 bg-white px-5 py-4 shadow-sm dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none"
               >
-                <div className="text-2xl font-bold text-white">{item.value}</div>
-                <div className="mt-0.5 text-sm text-lavender/70">{item.label}</div>
+                <div className="text-2xl font-bold text-night dark:text-white">{item.value}</div>
+                <div className="mt-0.5 text-sm text-night/70 dark:text-lavender/70">{item.label}</div>
               </Reveal>
             ))}
           </div>

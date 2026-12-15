@@ -197,12 +197,14 @@
 }
 
 
-/* a 1px gradient border like the logo tile's, around any fill colour */
+/* a 1px gradient border like the logo tile's, around any fill colour. The
+   fill comes from --fill (set with a `[--fill:…]` utility); the default is only
+   a fallback, not declared here, so the utility — in a cascade layer — is not
+   overridden by this unlayered rule. */
 .logo-border {
-  --fill: rgba(5, 4, 15, 0.8);
   border: 1px solid transparent;
   background:
-    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(var(--fill, rgba(5, 4, 15, 0.8)), var(--fill, rgba(5, 4, 15, 0.8))) padding-box,
     linear-gradient(120deg, rgba(18, 161, 255, 0.75), rgba(116, 67, 247, 0.55) 50%, rgba(204, 97, 252, 0.75)) border-box;
 }
 

@@ -11,9 +11,10 @@ export function Container({ children, className = '' }) {
 const tones = {
   light: 'bg-paper text-night dark:bg-ink dark:text-lavender',
   tint: 'bg-lavender/50 text-night dark:bg-ink-2 dark:text-lavender',
-  dark: 'bg-night text-lavender',
+  // always dark, in either theme: `dark` keeps shared components inside on their dark styling
+  dark: 'dark bg-night text-lavender',
   // the black of the logo's own tile
-  void: 'bg-void text-lavender',
+  void: 'dark bg-void text-lavender',
 }
 
 export default function Section({

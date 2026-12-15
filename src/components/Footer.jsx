@@ -9,7 +9,7 @@ const headingClass = 'text-[11px] font-semibold uppercase tracking-[0.2em] text-
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-void px-5 pb-10 pt-16 text-white sm:px-8 sm:pt-20">
+    <footer className="dark relative overflow-hidden bg-void px-5 pb-10 pt-16 text-white sm:px-8 sm:pt-20">
       {/* a hairline in the logo's gradient along the top edge */}
       <div className="logo-gradient absolute inset-x-0 top-0 h-px opacity-60" aria-hidden="true" />
       <div
