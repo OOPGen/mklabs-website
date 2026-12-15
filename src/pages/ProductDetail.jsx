@@ -182,7 +182,7 @@ export default function ProductDetail() {
               </ul>
             </div>
 
-            <Reveal className="dark logo-border rounded-3xl p-6 text-white [--fill:#08071A] sm:p-8">
+            <Reveal className="dark logo-border rounded-3xl p-6 text-white [--fill:var(--color-void-3)] sm:p-8">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-lilac">Price</span>
               <p className="mt-3">
                 <span className="text-5xl font-bold tracking-tight">{product.price.amount}</span>{' '}

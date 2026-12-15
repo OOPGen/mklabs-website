@@ -34,6 +34,11 @@
   /* the official logo — its tile and the three colours of its strokes and border */
   --color-void: #05040F;
   --color-void-2: #0C0A1E;
+  --color-void-3: #08071A;
+  /* the home hero's night background, matched to its photo */
+  --color-hero-night: #01061F;
+  /* the icon in the services' small dark tiles */
+  --color-tile-icon: #FFFFFF;
   --color-cyan: #12A1FF;
   --color-violet: #7443F7;
   --color-magenta: #CC61FC;
@@ -51,10 +56,62 @@
   --radius-pill: 999px;
 }
 
+/* ============================================================
+   TWO PALETTES
+   The site alternates between two colour schemes, one per visit:
+   purple (the default, above) and navy & teal (.palette-teal on
+   <html>, set by public/theme.js before the page paints). Colours
+   that need an alpha or a gradient come from the variables below,
+   so both palettes reach every glow, border and gradient.
+   ============================================================ */
+:root {
+  --rgb-cyan: 18 161 255;
+  --rgb-violet: 116 67 247;
+  --rgb-magenta: 204 97 252;
+  --rgb-void: 5 4 15;
+  --rgb-void-2: 12 10 30;
+  /* fills with white text on them */
+  --grad-fill: linear-gradient(110deg, var(--color-cyan) 0%, var(--color-violet) 55%, var(--color-magenta) 100%);
+  /* gradient text on light and on dark backgrounds */
+  --grad-text: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-violet) 52%, var(--color-magenta) 100%);
+  --grad-text-dark: linear-gradient(100deg, #4DB8FF 0%, var(--color-iris) 52%, #DC8BFF 100%);
+  --glass-light-tint: var(--glass-light-tint);
+}
+
+html.palette-teal {
+  --color-night: #0B1733;
+  --color-purple: #0F766E;
+  --color-corn: #22B8CF;
+  --color-lavender: #E2EEF6;
+  --color-lilac: #99F6E4;
+  --color-iris: #5EEAD4;
+  --color-void: #06102A;
+  --color-void-2: #0B1838;
+  --color-void-3: #0A1634;
+  --color-hero-night: #06102A;
+  --color-tile-icon: #2DD4BF;
+  --color-cyan: #22B8CF;
+  --color-violet: #14B8A6;
+  --color-magenta: #2DD4BF;
+  --color-ink: #061029;
+  --color-ink-2: #0C1836;
+
+  --rgb-cyan: 34 184 207;
+  --rgb-violet: 20 184 166;
+  --rgb-magenta: 45 212 191;
+  --rgb-void: 6 16 42;
+  --rgb-void-2: 11 24 56;
+  /* deep teal, so white text on it stays readable */
+  --grad-fill: linear-gradient(110deg, #0E7490 0%, #0F766E 55%, #0D9488 100%);
+  --grad-text: linear-gradient(100deg, #0E7490 0%, #0F766E 52%, #0D9488 100%);
+  --grad-text-dark: linear-gradient(100deg, #67E8F9 0%, #2DD4BF 52%, #99F6E4 100%);
+  --glass-light-tint: rgba(186, 230, 253, 0.30);
+}
+
 /* The logo's sweep as a fill — a real utility, so variants like `after:` and
    `hover:` work with it (see LOGO LANGUAGE below for the rest of the set). */
 @utility logo-gradient {
-  background-image: linear-gradient(110deg, var(--color-cyan) 0%, var(--color-violet) 55%, var(--color-magenta) 100%);
+  background-image: var(--grad-fill);
 }
 
 /* ============================================================
@@ -167,13 +224,14 @@
    UTILITIES
    ============================================================ */
 .brand-gradient {
-  background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-violet) 52%, var(--color-magenta) 100%);
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.dark .logo-gradient-text,
 .dark .brand-gradient {
-  background: linear-gradient(100deg, #4DB8FF 0%, var(--color-iris) 52%, #DC8BFF 100%);
+  background: var(--grad-text-dark);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -190,7 +248,7 @@
    strokes.
    ============================================================ */
 .logo-gradient-text {
-  background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-violet) 52%, var(--color-magenta) 100%);
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -204,8 +262,8 @@
 .logo-border {
   border: 1px solid transparent;
   background:
-    linear-gradient(var(--fill, rgba(5, 4, 15, 0.8)), var(--fill, rgba(5, 4, 15, 0.8))) padding-box,
-    linear-gradient(120deg, rgba(18, 161, 255, 0.75), rgba(116, 67, 247, 0.55) 50%, rgba(204, 97, 252, 0.75)) border-box;
+    linear-gradient(var(--fill, rgb(var(--rgb-void) / 0.8)), var(--fill, rgb(var(--rgb-void) / 0.8))) padding-box,
+    linear-gradient(120deg, rgb(var(--rgb-cyan) / 0.75), rgb(var(--rgb-violet) / 0.55) 50%, rgb(var(--rgb-magenta) / 0.75)) border-box;
 }
 
 /* faint lines at the angle of the logo's strokes */
@@ -251,7 +309,7 @@
    `-dark` sits on night sections, `-light` on pale ones.
    ============================================================ */
 .glass-dark {
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.10), rgba(116, 67, 247, 0.07));
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.10), rgb(var(--rgb-violet) / 0.07));
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -266,11 +324,11 @@
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow:
-    0 24px 60px -26px rgba(5, 4, 15, 0.3),
+    0 24px 60px -26px rgb(var(--rgb-void) / 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 .dark .glass-light {
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(116, 67, 247, 0.06));
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgb(var(--rgb-violet) / 0.06));
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow:
     0 24px 60px -26px rgba(0, 0, 0, 0.7),

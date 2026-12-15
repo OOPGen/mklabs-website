@@ -86,7 +86,7 @@ export default function Home() {
     <div className="bg-paper text-night dark:bg-void dark:text-lavender">
       {/* ---------------------------------------------------------- HERO */}
       {/* -mt-20 lets the picture run up behind the clear top bar */}
-      <header className="relative -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-paper text-night dark:bg-[#01061f] dark:text-white">
+      <header className="relative -mt-20 flex min-h-[100svh] flex-col overflow-hidden bg-paper text-night dark:bg-hero-night dark:text-white">
         {/* the picture: full-bleed behind the text on a phone, the right-hand
             two-thirds on a wide screen, always fading into the page colour at its edges */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -102,19 +102,19 @@ export default function Home() {
             className="hero-in absolute right-0 top-[-9svh] h-[68svh] w-full object-cover object-[45%_30%] wide:top-0 wide:h-full wide:w-[64%] wide:object-[46%_42%]"
           />
           {/* phone: the picture fades out beneath the doorway, where the words begin */}
-          <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent via-paper/90 via-70% to-paper wide:hidden dark:via-[#01061f]/50 dark:via-50% dark:to-[#01061f]" />
+          <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent via-paper/90 via-70% to-paper wide:hidden dark:via-hero-night/50 dark:via-50% dark:to-hero-night" />
           {/* desktop: the picture's left edge melts into the page beside it */}
-          <div className="absolute inset-y-0 left-[36%] hidden w-[24%] bg-gradient-to-r from-paper to-transparent wide:block dark:from-[#01061f]" />
+          <div className="absolute inset-y-0 left-[36%] hidden w-[24%] bg-gradient-to-r from-paper to-transparent wide:block dark:from-hero-night" />
           {/* below laptop width the words overlap the picture more, so shade it further */}
-          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-paper via-paper/80 to-transparent wide:block lg:hidden dark:from-[#01061f] dark:via-[#01061f]/80" />
+          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-paper via-paper/80 to-transparent wide:block lg:hidden dark:from-hero-night dark:via-hero-night/80" />
           {/* the top stays calm under the clear bar */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-paper/80 to-transparent dark:from-[#01061f]/80" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-paper/80 to-transparent dark:from-hero-night/80" />
           {/* every size: the bottom sinks into the page */}
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-paper to-transparent dark:from-void" />
           {/* the picture's pink-violet floor glow, carried on past its edge */}
-          <div className="absolute -bottom-[10%] right-[-10%] hidden h-[min(560px,60vw)] w-[min(560px,60vw)] rounded-full bg-[radial-gradient(circle,rgba(204,97,252,0.16),transparent_68%)] blur-3xl wide:block" />
+          <div className="absolute -bottom-[10%] right-[-10%] hidden h-[min(560px,60vw)] w-[min(560px,60vw)] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-magenta)/0.16),transparent_68%)] blur-3xl wide:block" />
           {/* a trace of the logo's colour behind the words */}
-          <div className="orb-a absolute -bottom-[20%] -left-[15%] h-[min(640px,110vw)] w-[min(640px,110vw)] rounded-full bg-[radial-gradient(circle,rgba(116,67,247,0.22),transparent_68%)] blur-3xl" />
+          <div className="orb-a absolute -bottom-[20%] -left-[15%] h-[min(640px,110vw)] w-[min(640px,110vw)] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-violet)/0.22),transparent_68%)] blur-3xl" />
         </div>
 
         <Container className="relative flex flex-1 flex-col justify-end pb-10 pt-[38svh] wide:justify-center wide:pt-32 short:pb-6 short:pt-24 lg:pb-16">
@@ -230,7 +230,7 @@ export default function Home() {
                     className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet/0 blur-2xl transition-colors duration-500 group-hover:bg-violet/25"
                     aria-hidden="true"
                   />
-                  <span className="logo-border relative grid h-12 w-12 place-items-center rounded-xl text-white [--fill:rgba(12,10,30,0.9)]">
+                  <span className="logo-border relative grid h-12 w-12 place-items-center rounded-xl text-tile-icon [--fill:rgb(var(--rgb-void-2)/0.9)]">
                     <Icon name={service.icon} className="h-[22px] w-[22px]" strokeWidth={1.75} />
                   </span>
                   <h3 className="relative mt-5 text-base font-semibold text-night dark:text-white">{service.title}</h3>
@@ -284,7 +284,7 @@ export default function Home() {
         <Container>
           <Reveal
             direction="zoom"
-            className="dark logo-border relative overflow-hidden rounded-[28px] p-6 text-lavender [--fill:#08071A] sm:p-10 lg:p-12"
+            className="dark logo-border relative overflow-hidden rounded-[28px] p-6 text-lavender [--fill:var(--color-void-3)] sm:p-10 lg:p-12"
           >
             <BrandGlow strength="strong" slant={false} />
 
@@ -402,7 +402,7 @@ export default function Home() {
         <Container>
           <Reveal
             direction="zoom"
-            className="dark logo-border relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-white [--fill:#05040F] sm:px-12 sm:py-24"
+            className="dark logo-border relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-white [--fill:var(--color-void)] sm:px-12 sm:py-24"
           >
             <BrandGlow strength="strong" />
             <div className="relative">

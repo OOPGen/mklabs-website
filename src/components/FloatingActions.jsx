@@ -87,16 +87,16 @@ export default function FloatingActions() {
         aria-label="Back to the top of the page"
         tabIndex={scrolled ? 0 : -1}
         aria-hidden={!scrolled}
-        className={`${round} relative bg-[#0C0A1E]/80 text-white shadow-xl shadow-black/30 backdrop-blur-md ${
+        className={`${round} relative bg-void-2/80 text-white shadow-xl shadow-black/30 backdrop-blur-md ${
           scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 scale-75 opacity-0'
         } transition-[opacity,transform] duration-300`}
       >
         <svg viewBox="0 0 56 56" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
           <defs>
             <linearGradient id="fab-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#12A1FF" />
-              <stop offset=".55" stopColor="#7443F7" />
-              <stop offset="1" stopColor="#CC61FC" />
+              <stop offset="0" style={{ stopColor: 'var(--color-cyan)' }} />
+              <stop offset=".55" style={{ stopColor: 'var(--color-violet)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--color-magenta)' }} />
             </linearGradient>
           </defs>
           <circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="2.5" />

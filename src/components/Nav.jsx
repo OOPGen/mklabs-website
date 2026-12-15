@@ -135,7 +135,7 @@ export default function Nav() {
               </button>
 
               {productsOpen && (
-                <div className="dark logo-border absolute left-1/2 top-full mt-4 w-80 -translate-x-1/2 overflow-hidden rounded-2xl p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl [--fill:rgba(5,4,15,0.96)]">
+                <div className="dark logo-border absolute left-1/2 top-full mt-4 w-80 -translate-x-1/2 overflow-hidden rounded-2xl p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl [--fill:rgb(var(--rgb-void)/0.96)]">
                   {products.map((product) => (
                     <Link
                       key={product.slug}
@@ -185,7 +185,7 @@ export default function Nav() {
             <Magnetic className="max-sm:hidden!">
               <Link
                 to="/contact"
-                className="logo-border hidden min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-night transition-shadow hover:shadow-lg hover:shadow-violet/30 sm:inline-flex [--fill:rgba(255,255,255,0.75)] dark:text-white dark:[--fill:rgba(5,4,15,0.55)]"
+                className="logo-border hidden min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-night transition-shadow hover:shadow-lg hover:shadow-violet/30 sm:inline-flex [--fill:rgba(255,255,255,0.75)] dark:text-white dark:[--fill:rgb(var(--rgb-void)/0.55)]"
               >
                 Get started
                 <Icon name="arrow" className="h-4 w-4" />
@@ -261,7 +261,7 @@ export default function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="logo-border flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-[15px] font-semibold [--fill:rgba(5,4,15,0.6)]"
+              className="logo-border flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-[15px] font-semibold [--fill:rgb(var(--rgb-void)/0.6)]"
             >
               Sign in to {platform.name}
               <Icon name="external" className="h-4 w-4" />
