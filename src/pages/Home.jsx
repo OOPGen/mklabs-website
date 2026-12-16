@@ -84,14 +84,19 @@ function ScrollCue({ className = '' }) {
 /* whether the home page has been on screen before in this page load */
 let homeShownBefore = false
 
+/* the router key of the entry this page load opened on: 'default' on a fresh
+   visit, but a refresh after moving around the site keeps the key the router
+   saved in the browser history, and must not count as coming back */
+const loadKey = typeof window === 'undefined' ? 'default' : (window.history.state?.key ?? 'default')
+
 export default function Home() {
   const { key } = useLocation()
 
   /* Coming back to the home page flips the colour palette, as a refresh does.
-     The page the site was loaded on has the key 'default': landing straight on
-     the home page keeps the palette public/theme.js just chose for it. */
+     Landing on the home page (by a visit or a refresh) keeps the palette
+     public/theme.js just chose for this load. */
   useEffect(() => {
-    if (homeShownBefore || key !== 'default') window.mklabsFlipPalette?.()
+    if (homeShownBefore || key !== loadKey) window.mklabsFlipPalette?.()
     homeShownBefore = true
   }, [key])
 
