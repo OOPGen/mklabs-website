@@ -81,7 +81,7 @@ export default function CodeGlobe({ className = '', globe = 'always' }) {
     }
 
     function newGlyph(anywhere) {
-      const size = 11 + Math.random() * 9
+      const size = 13 + Math.random() * 11
       return {
         text: SNIPPETS[Math.floor(Math.random() * SNIPPETS.length)],
         x: Math.random() * width,
@@ -123,11 +123,11 @@ export default function CodeGlobe({ className = '', globe = 'always' }) {
       const cx = wide ? width * 0.88 : short ? width * 0.86 : width * 0.92
       const cy = wide ? height * 0.55 : short ? height * 0.92 : height * 0.55
       const { dark, cyan, violet, base } = colours
-      const strength = dark ? 1 : 0.85
+      const strength = 1
 
       // the glow of the atmosphere, a ring just outside its edge
       const halo = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius * 1.22)
-      halo.addColorStop(0, `rgba(${cyan},${0.4 * strength})`)
+      halo.addColorStop(0, `rgba(${cyan},${0.6 * strength})`)
       halo.addColorStop(1, `rgba(${cyan},0)`)
       ctx.fillStyle = halo
       ctx.beginPath()
@@ -142,7 +142,7 @@ export default function CodeGlobe({ className = '', globe = 'always' }) {
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
       ctx.fill()
       const lit = ctx.createRadialGradient(cx + radius * 0.55, cy - radius * 0.25, 0, cx + radius * 0.2, cy, radius * 1.1)
-      lit.addColorStop(0, `rgba(${cyan},${0.3 * strength})`)
+      lit.addColorStop(0, `rgba(${cyan},${0.45 * strength})`)
       lit.addColorStop(1, `rgba(${violet},0)`)
       ctx.fillStyle = lit
       ctx.beginPath()
@@ -161,16 +161,16 @@ export default function CodeGlobe({ className = '', globe = 'always' }) {
         const y2 = point.y * cosT - z1 * sinT
         const z2 = point.y * sinT + z1 * cosT
         if (z2 < 0) continue
-        const light = 0.35 + 0.65 * Math.max(0, (x1 + 0.4) / 1.4)
-        const alpha = (point.land ? 1 : 0.3) * (0.25 + 0.75 * z2) * light * strength
-        const size = point.land ? 2.6 : 1
+        const light = 0.55 + 0.45 * Math.max(0, (x1 + 0.4) / 1.4)
+        const alpha = (point.land ? 1 : 0.4) * (0.45 + 0.55 * z2) * light * strength
+        const size = point.land ? 3 : 1.4
         ctx.fillStyle = `rgba(${point.land === dark ? cyan : violet},${alpha})`
         ctx.fillRect(cx + x1 * radius - size / 2, cy - y2 * radius - size / 2, size, size)
       }
 
       // a bright rim on the lit side
-      ctx.strokeStyle = `rgba(${cyan},${0.7 * strength})`
-      ctx.lineWidth = 1.5
+      ctx.strokeStyle = `rgba(${cyan},${0.9 * strength})`
+      ctx.lineWidth = 2.5
       ctx.beginPath()
       ctx.arc(cx, cy, radius, -Math.PI * 0.42, Math.PI * 0.42)
       ctx.stroke()
@@ -191,8 +191,8 @@ export default function CodeGlobe({ className = '', globe = 'always' }) {
         const t = glyph.age / glyph.life
         const fade = Math.min(1, t * 5, (1 - t) * 4)
         const colour = glyph.tint < 0.5 ? cyan : glyph.tint < 0.8 ? violet : magenta
-        ctx.fillStyle = `rgba(${colour},${fade * (dark ? 0.42 : 0.3)})`
-        ctx.font = `${glyph.size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
+        ctx.fillStyle = `rgba(${colour},${fade * (dark ? 0.7 : 0.55)})`
+        ctx.font = `600 ${glyph.size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
         ctx.fillText(glyph.text, glyph.x, glyph.y)
       }
     }
