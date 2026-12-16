@@ -60,10 +60,50 @@
   }
   var current = apply(last === 'teal' ? 'purple' : 'teal')
 
-  // the home page calls this when a visitor comes back to it (src/pages/Home.jsx)
-  window.mklabsFlipPalette = function () {
-    current = apply(current === 'teal' ? 'purple' : 'teal')
+  function other(palette) {
+    return palette === 'teal' ? 'purple' : 'teal'
   }
+
+  function fetchPhoto(palette) {
+    var image = new Image()
+    image.decoding = 'async'
+    image.src = heroPhoto(palette)
+    return image
+  }
+
+  // the home page calls this when a visitor comes back to it (src/pages/Home.jsx).
+  // The colours wait for the new photo (up to 1.5s), so the two change together
+  // instead of the colours switching while the old photo, or none, still shows.
+  window.mklabsFlipPalette = function () {
+    var next = other(current)
+    var image = fetchPhoto(next)
+    var done = false
+    function flip() {
+      if (done) return
+      done = true
+      current = apply(next)
+    }
+    if (image.complete) flip()
+    else {
+      image.onload = flip
+      image.onerror = flip
+      setTimeout(flip, 1500)
+    }
+  }
+
+  // the next refresh, or the next return to the home page, shows the other
+  // palette: once this page has loaded and the phone is idle, fetch that
+  // palette's photo into the cache so the switch is instant. Skipped for
+  // visitors who have asked to save data.
+  window.addEventListener('load', function () {
+    var connection = navigator.connection
+    if (connection && connection.saveData) return
+    var fetchOther = function () {
+      fetchPhoto(other(current))
+    }
+    if (window.requestIdleCallback) window.requestIdleCallback(fetchOther, { timeout: 5000 })
+    else setTimeout(fetchOther, 2000)
+  })
 
   // a browser that restores the home page from its back-forward cache (as
   // Safari and Firefox do) runs no script again: count that as a return too
