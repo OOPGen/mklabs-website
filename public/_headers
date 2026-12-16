@@ -16,7 +16,8 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Not fingerprinted and runs before first paint — keep it fresh.
+# Runs before first paint. Its URL carries a hash of its contents
+# (vite.config.js), so a new release always fetches the new copy.
 /theme.js
   Cache-Control: public, max-age=3600
 
