@@ -304,6 +304,12 @@ html.palette-teal {
 .hero-photo { background-image: var(--hero-photo, url(/hero-portal.webp)); }
 /* if theme.js could not set it, the photo still matches the palette */
 html.palette-teal .hero-photo { background-image: var(--hero-photo, url(/hero-portal-teal.webp)); }
+/* the arch photo: keep its moon in view (unlayered, so it beats the
+   bg-[position:…] utilities set for the portal photo) */
+html.hero-arch .hero-photo { background-position: 55% 18%; }
+@media (min-width: 1024px), (orientation: landscape) and (min-width: 640px) {
+  html.hero-arch .hero-photo { background-position: 56% 22%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue-light, .hero-in { animation: none !important; }
