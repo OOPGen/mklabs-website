@@ -290,13 +290,13 @@ html.palette-teal {
 
 /* the logo as a faint, theme-coloured watermark (src/components/LogoWatermark.jsx) */
 .logo-watermark {
-  aspect-ratio: 800 / 499;
+  aspect-ratio: 1200 / 748;
   background-image: linear-gradient(110deg, var(--color-cyan) 0%, var(--color-violet) 55%, var(--color-magenta) 100%);
   -webkit-mask: url(/mklabs-mark-mask.webp) center / contain no-repeat;
   mask: url(/mklabs-mark-mask.webp) center / contain no-repeat;
-  opacity: 0.11;
+  opacity: 0.3;
 }
-.dark .logo-watermark { opacity: 0.15; }
+.dark .logo-watermark { opacity: 0.32; }
 
 /* the home hero photo, chosen per visit by public/theme.js */
 .hero-photo { background-image: var(--hero-photo, url(/hero-portal.webp)); }
