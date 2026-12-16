@@ -174,7 +174,9 @@ html.palette-teal {
   from { opacity: 0; transform: var(--reveal-from); }
 }
 .reveal.enter {
-  animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+  /* backwards, not both: a finished entrance must leave nothing behind, as a
+     held opacity animation stops frosted glass inside it from blurring */
+  animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
 }
 /* below the fold, waiting to be scrolled to */
 .reveal.armed {
@@ -339,6 +341,26 @@ html.hero-arch .hero-photo { background-position: 55% 18%; }
   box-shadow:
     0 24px 60px -24px rgba(0, 0, 0, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* frosted glass for cards over a moving background (the contact page's
+   globe): what passes behind shows through as a soft blur, the text on top
+   stays crisp. Without backdrop-filter the card is near solid instead. */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 50px -30px rgb(var(--rgb-void) / 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+.dark .glass-card {
+  background: rgb(var(--rgb-void-2) / 0.55);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card { background: rgba(255, 255, 255, 0.94); }
+  .dark .glass-card { background: rgb(var(--rgb-void-2) / 0.94); }
 }
 
 .glass-light {

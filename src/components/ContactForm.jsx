@@ -45,7 +45,7 @@ function updateStoredEnquiries(change) {
 }
 
 const fieldClass =
-  'w-full min-h-[52px] rounded-xl border border-night/15 bg-white px-4 text-[15px] outline-none transition-colors ' +
+  'w-full min-h-[52px] rounded-xl border border-night/15 bg-white/80 px-4 text-[15px] outline-none transition-colors ' +
   'focus:border-purple dark:border-white/15 dark:bg-white/5 dark:focus:border-iris'
 
 const labelClass = 'block text-[13px] font-semibold mb-1.5'
@@ -189,7 +189,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-night/10 bg-white p-6 text-night sm:p-8 dark:border-white/10 dark:bg-ink-2/90 dark:text-lavender">
+    <form onSubmit={handleSubmit} noValidate className="relative glass-card rounded-3xl p-6 text-night sm:p-8 dark:text-lavender">
       <h2 className="text-xl font-bold">Request a demo or a quote</h2>
       <p className="mt-1.5 text-sm text-night/60 dark:text-lavender/60">
         Tell us what you need. Fields marked * are required.
