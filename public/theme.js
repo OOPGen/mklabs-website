@@ -65,6 +65,12 @@
     current = apply(current === 'teal' ? 'purple' : 'teal')
   }
 
+  // a browser that restores the home page from its back-forward cache (as
+  // Safari and Firefox do) runs no script again: count that as a return too
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && location.pathname === '/') window.mklabsFlipPalette()
+  })
+
   // the home page opens on its photo: start downloading it now
   if (location.pathname === '/') {
     try {

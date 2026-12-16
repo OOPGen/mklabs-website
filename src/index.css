@@ -290,6 +290,8 @@ html.palette-teal {
 
 /* the home hero photo, chosen per visit by public/theme.js */
 .hero-photo { background-image: var(--hero-photo, url(/hero-portal.webp)); }
+/* if theme.js could not set it, the photo still matches the palette */
+html.palette-teal .hero-photo { background-image: var(--hero-photo, url(/hero-portal-teal.webp)); }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue-light, .hero-in { animation: none !important; }
