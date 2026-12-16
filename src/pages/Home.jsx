@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 import { getProduct, platform, products } from '../data/products.js'
 import { services } from '../data/services.js'
@@ -79,7 +80,20 @@ function ScrollCue({ className = '' }) {
   )
 }
 
+/* whether the home page has been on screen before in this page load */
+let homeShownBefore = false
+
 export default function Home() {
+  const { key } = useLocation()
+
+  /* Coming back to the home page flips the colour palette, as a refresh does.
+     The page the site was loaded on has the key 'default': landing straight on
+     the home page keeps the palette public/theme.js just chose for it. */
+  useEffect(() => {
+    if (homeShownBefore || key !== 'default') window.mklabsFlipPalette?.()
+    homeShownBefore = true
+  }, [key])
+
   return (
     /* Follows the site's theme: pale by day, the logo's black by night. The
        platform and closing cards stay dark in both, as feature panels. */
