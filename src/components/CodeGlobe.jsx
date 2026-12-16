@@ -9,7 +9,9 @@ import { useEffect, useRef } from 'react'
  * day mode than at night. It stops drawing while off screen or in a hidden
  * tab, and a visitor who asks for reduced motion gets one still frame.
  * Place it first inside a `relative overflow-hidden` section, with the
- * content after it in a positioned container.
+ * content after it in a positioned container. `globe` says where the globe
+ * itself is drawn: 'always', or only on 'wide' screens (1024px and up) or
+ * 'narrow' ones; the drifting code shows everywhere.
  */
 
 const SNIPPETS = [
@@ -47,7 +49,7 @@ function rgbVar(style, name, fallback) {
   return value ? value.split(/\s+/).join(',') : fallback
 }
 
-export default function CodeGlobe({ className = '' }) {
+export default function CodeGlobe({ className = '', globe = 'always' }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -107,11 +109,19 @@ export default function CodeGlobe({ className = '' }) {
 
     function drawGlobe() {
       const wide = width >= 1024
+      if ((globe === 'wide' && !wide) || (globe === 'narrow' && wide)) return
       // on a wide screen it rises from the right-hand edge, beside the form;
       // on a phone it sits off the right edge, half in view
-      const radius = wide ? Math.min(width * 0.3, height * 0.46) : Math.min(width * 0.7, height * 0.3)
-      const cx = wide ? width * 0.88 : width * 0.92
-      const cy = wide ? height * 0.55 : height * 0.55
+      // in a short section (a page header on a phone) it rises from the
+      // bottom right corner instead, as big as the width allows
+      const short = !wide && height < width * 1.4
+      const radius = wide
+        ? Math.min(width * 0.3, height * 0.46)
+        : short
+          ? width * 0.5
+          : Math.min(width * 0.7, height * 0.3)
+      const cx = wide ? width * 0.88 : short ? width * 0.86 : width * 0.92
+      const cy = wide ? height * 0.55 : short ? height * 0.92 : height * 0.55
       const { dark, cyan, violet, base } = colours
       const strength = dark ? 1 : 0.85
 
@@ -247,7 +257,7 @@ export default function CodeGlobe({ className = '' }) {
       visible.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [globe])
 
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">

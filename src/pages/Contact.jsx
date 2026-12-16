@@ -12,6 +12,9 @@ export default function Contact() {
       {/* -mt-20 lets the header run up behind the floating bar */}
       <header className="relative -mt-20 overflow-hidden bg-paper px-5 pb-16 pt-32 text-night dark:bg-void dark:text-lavender sm:px-8 sm:pb-20 sm:pt-36 short:pb-10 short:pt-24">
         <AmbientOffice intensity="strong" priority />
+        {/* on a phone the globe turns here, where the page opens: further down,
+            the cards and the form fill the screen and would hide it */}
+        <CodeGlobe globe="narrow" />
         <LogoWatermark className="-right-[18%] top-24 w-[115vw] sm:-right-[6%] sm:top-1/2 sm:w-[min(760px,70vw)] sm:-translate-y-1/2" />
         <Container className="relative">
           <SectionHead
@@ -25,7 +28,7 @@ export default function Contact() {
 
       <Section>
         {/* a turning globe and drifting code behind the details and the form */}
-        <CodeGlobe />
+        <CodeGlobe globe="wide" />
         <Container className="relative">
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
             {/* details */}
