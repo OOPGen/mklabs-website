@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { getProduct, platform, products } from '../data/products.js'
@@ -84,6 +84,17 @@ function ScrollCue({ className = '' }) {
 /* whether the home page has been on screen before in this page load */
 let homeShownBefore = false
 
+/* the headline, word by word for its entrance; `gradient` numbers the words
+   in the logo's colours */
+const HEADLINE = [
+  { word: 'Technology' },
+  { word: 'that' },
+  { word: 'moves', gradient: 0 },
+  { word: 'your', gradient: 1 },
+  { word: 'business', gradient: 2 },
+  { word: 'forward.' },
+]
+
 /* the router key of the entry this page load opened on: 'default' on a fresh
    visit, but a refresh after moving around the site keeps the key the router
    saved in the browser history, and must not count as coming back */
@@ -91,6 +102,8 @@ const loadKey = typeof window === 'undefined' ? 'default' : (window.history.stat
 
 export default function Home() {
   const { key } = useLocation()
+  /* the entrance plays when the site is first loaded, not on every return */
+  const [entrance] = useState(() => (homeShownBefore ? 'hero-entered' : ''))
 
   /* Coming back to the home page flips the colour palette, as a refresh does.
      Landing on the home page (by a visit or a refresh) keeps the palette
@@ -165,7 +178,7 @@ export default function Home() {
         />
 
         <Container className="relative flex flex-1 flex-col justify-end pb-10 pt-[38svh] wide:justify-center wide:pt-32 short:pb-6 short:pt-24 lg:pb-16">
-          <div className="max-w-2xl">
+          <div className={`max-w-2xl ${entrance}`}>
             <Reveal
               as="span"
               className="glass inline-flex items-center gap-2.5 rounded-full short:hidden border border-night/10 bg-white/70 px-4 py-1.5 text-xs font-medium text-night/80 dark:border-white/12 dark:bg-white/[0.06] dark:text-white/85"
@@ -174,23 +187,37 @@ export default function Home() {
               Bulawayo · Available for new projects
             </Reveal>
 
-            <Reveal
-              as="h1"
-              delay={80}
-              className="mt-6 text-[40px] font-bold leading-[1.02] tracking-[-0.02em] max-[359px]:text-[34px] sm:text-6xl lg:text-[80px] short:mt-4 short:text-[40px]"
-            >
+            {/* the entrance (src/index.css): the headline falls into place word
+                by word, each coming out of a blur, then the line beneath it
+                drifts down and the buttons rise in last. It plays once, when
+                the site is first loaded, and not under reduced motion. */}
+            <h1 className="mt-6 text-[40px] font-bold leading-[1.02] tracking-[-0.02em] max-[359px]:text-[34px] sm:text-6xl lg:text-[80px] short:mt-4 short:text-[40px]">
               {/* what the page is, for search engines and screen readers; the
                   headline carries it for everyone else */}
               <span className="sr-only">MKLabs, software development company in Bulawayo, Zimbabwe: </span>
-              Technology that <span className="logo-gradient-text">moves your business</span> forward.
-            </Reveal>
+              {HEADLINE.map(({ word, gradient }, index) => (
+                <Fragment key={word}>
+                  {index > 0 && ' '}
+                  <span
+                    className={`hero-word ${gradient === undefined ? '' : 'logo-gradient-text'}`}
+                    style={{
+                      '--word': index,
+                      /* the gradient sweeps on across the three coloured words */
+                      ...(gradient === undefined ? {} : { backgroundSize: '300% 100%', backgroundPosition: `${gradient * 50}% 0` }),
+                    }}
+                  >
+                    {word}
+                  </span>
+                </Fragment>
+              ))}
+            </h1>
 
-            <Reveal as="p" delay={180} className="mt-6 max-w-xl text-base leading-relaxed text-night/70 dark:text-white/70 sm:text-lg short:mt-3 short:max-w-md short:text-sm">
+            <p className="hero-subtitle mt-6 max-w-xl text-base leading-relaxed text-night/70 dark:text-white/70 sm:text-lg short:mt-3 short:max-w-md short:text-sm">
               MKLabs builds {platform.name} — point of sale, accounting and school management on one
               platform — plus the websites, networks and support behind them, for organisations across Zimbabwe.
-            </Reveal>
+            </p>
 
-            <Reveal delay={260} className="mt-9 flex flex-wrap gap-3 short:mt-5">
+            <div className="hero-actions mt-9 flex flex-wrap gap-3 short:mt-5">
               <Magnetic>
                 <Button to="/products" variant="brand">
                   Explore our products <Icon name="arrow" className="h-4 w-4" />
@@ -201,7 +228,7 @@ export default function Home() {
                   Talk to MKLabs
                 </Button>
               </Magnetic>
-            </Reveal>
+            </div>
           </div>
 
           <Reveal delay={400} className="mt-12 lg:hidden short:hidden">
