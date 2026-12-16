@@ -288,6 +288,9 @@ html.palette-teal {
 }
 .hero-in { animation: hero-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* the home hero photo, chosen per visit by public/theme.js */
+.hero-photo { background-image: var(--hero-photo, url(/hero-portal.webp)); }
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue-light, .hero-in { animation: none !important; }
   .scroll-cue-light { transform: translate3d(0, 80%, 0); }

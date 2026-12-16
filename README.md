@@ -465,9 +465,12 @@ site uses cut-outs of it with the black corners removed:
 preview are all made from it too.
 
 The home page hero picture — the mouse with the glowing portal and stairs —
-is `brand/hero-portal-original.png` (1024×1536). The site serves it as
-`public/hero-portal.webp` (desktop and tablets) and `public/hero-portal-640.webp`
-(phones); to replace it, export new files at those two widths with the same names.
+is `brand/hero-portal-original.png` (1024×1536), served as
+`public/hero-portal.webp`, `-768.webp` and `-640.webp`. The navy & teal palette
+uses `brand/hero-portal-teal.png` — the same picture with its purple and pink
+light turned teal — served as `public/hero-portal-teal*.webp` at the same three
+widths. `public/theme.js` picks the one for the visit's palette and screen and
+preloads it; to replace the picture, export new files under the same names.
 
 Its colours are theme tokens, and every page is built from them:
 
