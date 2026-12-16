@@ -4,6 +4,7 @@ import AmbientOffice from '../components/AmbientOffice.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section, { Container, SectionHead } from '../components/Section.jsx'
 import LogoWatermark from '../components/LogoWatermark.jsx'
+import CodeGlobe from '../components/CodeGlobe.jsx'
 
 export default function Contact() {
   return (
@@ -23,13 +24,15 @@ export default function Contact() {
       </header>
 
       <Section>
-        <Container>
+        {/* a turning globe and drifting code behind the details and the form */}
+        <CodeGlobe />
+        <Container className="relative">
           <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
             {/* details */}
             <div className="grid gap-3">
               <Reveal
                 direction="left"
-                className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-white/5"
+                className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-ink-2/90"
               >
                 <div className="text-[11px] font-bold uppercase tracking-wider text-night/65 dark:text-lavender/60">
                   Phone · WhatsApp
@@ -68,7 +71,7 @@ export default function Contact() {
                   key={email.address}
                   direction="left"
                   delay={80 + index * 80}
-                  className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-white/5"
+                  className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-ink-2/90"
                 >
                   <div className="text-[11px] font-bold uppercase tracking-wider text-night/65 dark:text-lavender/60">
                     {index === 0 ? 'General enquiries' : 'Technical support'}
@@ -83,7 +86,7 @@ export default function Contact() {
               <Reveal
                 direction="left"
                 delay={240}
-                className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-white/5"
+                className="rounded-2xl border border-night/10 bg-white p-5 dark:border-white/10 dark:bg-ink-2/90"
               >
                 <div className="text-[11px] font-bold uppercase tracking-wider text-night/65 dark:text-lavender/60">
                   Office
