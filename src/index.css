@@ -288,6 +288,16 @@ html.palette-teal {
 }
 .hero-in { animation: hero-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* the logo as a faint, theme-coloured watermark (src/components/LogoWatermark.jsx) */
+.logo-watermark {
+  aspect-ratio: 800 / 499;
+  background-image: linear-gradient(110deg, var(--color-cyan) 0%, var(--color-violet) 55%, var(--color-magenta) 100%);
+  -webkit-mask: url(/mklabs-mark-mask.webp) center / contain no-repeat;
+  mask: url(/mklabs-mark-mask.webp) center / contain no-repeat;
+  opacity: 0.11;
+}
+.dark .logo-watermark { opacity: 0.15; }
+
 /* the home hero photo, chosen per visit by public/theme.js */
 .hero-photo { background-image: var(--hero-photo, url(/hero-portal.webp)); }
 /* if theme.js could not set it, the photo still matches the palette */
