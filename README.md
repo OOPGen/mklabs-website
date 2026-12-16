@@ -472,6 +472,15 @@ light turned teal — served as `public/hero-portal-teal*.webp` at the same thre
 widths. `public/theme.js` picks the one for the visit's palette and screen and
 preloads it; to replace the picture, export new files under the same names.
 
+It takes turns with a second picture, the arch with the moon:
+`brand/hero-arch-original.jpg` (736×1594), tinted purple and teal as
+`brand/hero-arch-purple.png` and `brand/hero-arch-teal.png` (a colour grade
+toward each palette that keeps the moon's warm light), served as
+`public/hero-arch-purple.webp`, `public/hero-arch-teal.webp` and their
+`-640.webp` versions. Each switch flips the palette and every other switch the
+picture too, so visitors go round purple portal, teal arch, purple arch, teal
+portal.
+
 Its colours are theme tokens, and every page is built from them:
 
 | Colour | Hex | Tailwind token |

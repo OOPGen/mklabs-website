@@ -6,9 +6,9 @@
  *
  * It also picks the colour palette, purple or navy & teal, flipping it on
  * every page load (and, through window.mklabsFlipPalette, each time a visitor
- * comes back to the home page). With it goes the home hero photo for that
- * palette (the teal one is the same picture with its purple light turned
- * teal), handed to the CSS as --hero-photo and, on the home page, downloaded
+ * comes back to the home page). With it goes the home hero photo, which
+ * takes turns between two pictures, each tinted for the palette; it is
+ * handed to the CSS as --hero-photo and, on the home page, downloaded
  * straight away.
  */
 (function () {
@@ -25,49 +25,67 @@
 
   var root = document.documentElement
 
-  // the hero photo for a palette, at the smallest size that is sharp here:
-  // it fills the screen on a phone and 64% of it on a wide screen
-  function heroPhoto(palette) {
-    var wide = window.matchMedia('(min-width: 1024px), (orientation: landscape) and (min-width: 640px)').matches
-    var needed = window.innerWidth * (wide ? 0.64 : 1) * (window.devicePixelRatio || 1)
-    var size = needed <= 640 ? '-640' : needed <= 768 ? '-768' : ''
-    return '/hero-portal' + (palette === 'teal' ? '-teal' : '') + size + '.webp'
-  }
-
-  function apply(palette) {
-    if (palette === 'teal') root.classList.add('palette-teal')
-    else root.classList.remove('palette-teal')
-    try {
-      root.style.setProperty('--hero-photo', 'url(' + heroPhoto(palette) + ')')
-    } catch (error) {
-      /* the CSS falls back to the full-size purple photo */
-    }
-    try {
-      localStorage.setItem('mklabs-palette', palette)
-    } catch (error) {
-      /* storage blocked — the flip just is not remembered */
-    }
-    return palette
-  }
-
-  // every page load flips the palette saved by the last one; with storage
-  // blocked there is nothing to flip from, so the site stays purple
-  var last = 'teal'
-  try {
-    last = localStorage.getItem('mklabs-palette') === 'teal' ? 'teal' : 'purple'
-  } catch (error) {
-    /* storage blocked */
-  }
-  var current = apply(last === 'teal' ? 'purple' : 'teal')
-
+  // a "look" is a palette (purple or teal) with one of the two hero photos
+  // (the mouse with the portal, or the arch with the moon), each photo tinted
+  // for the palette. Every switch flips the palette, and every other switch
+  // the photo too, so a visitor goes round all four:
+  //   purple portal -> teal arch -> purple arch -> teal portal -> ...
   function other(palette) {
     return palette === 'teal' ? 'purple' : 'teal'
   }
+  function nextLook(look) {
+    var palette = other(look.palette)
+    var photo = palette === 'teal' ? (look.photo === 'arch' ? 'portal' : 'arch') : look.photo
+    return { palette: palette, photo: photo }
+  }
 
-  function fetchPhoto(palette) {
+  // the hero photo for a look, at the smallest size that is sharp here:
+  // it fills the screen on a phone and 64% of it on a wide screen
+  function heroPhoto(look) {
+    var wide = window.matchMedia('(min-width: 1024px), (orientation: landscape) and (min-width: 640px)').matches
+    var needed = window.innerWidth * (wide ? 0.64 : 1) * (window.devicePixelRatio || 1)
+    if (look.photo === 'arch') return '/hero-arch-' + look.palette + (needed <= 640 ? '-640' : '') + '.webp'
+    var size = needed <= 640 ? '-640' : needed <= 768 ? '-768' : ''
+    return '/hero-portal' + (look.palette === 'teal' ? '-teal' : '') + size + '.webp'
+  }
+
+  function apply(look) {
+    if (look.palette === 'teal') root.classList.add('palette-teal')
+    else root.classList.remove('palette-teal')
+    if (look.photo === 'arch') root.classList.add('hero-arch')
+    else root.classList.remove('hero-arch')
+    try {
+      root.style.setProperty('--hero-photo', 'url(' + heroPhoto(look) + ')')
+    } catch (error) {
+      /* the CSS falls back to the full-size portal photo */
+    }
+    try {
+      localStorage.setItem('mklabs-palette', look.palette)
+      localStorage.setItem('mklabs-hero', look.photo)
+    } catch (error) {
+      /* storage blocked — the switch just is not remembered */
+    }
+    return look
+  }
+
+  // every page load moves on from the look saved by the last one; with
+  // storage blocked there is nothing to move on from, so the site stays on
+  // the purple portal
+  var last = { palette: 'teal', photo: 'portal' }
+  try {
+    last = {
+      palette: localStorage.getItem('mklabs-palette') === 'teal' ? 'teal' : 'purple',
+      photo: localStorage.getItem('mklabs-hero') === 'arch' ? 'arch' : 'portal'
+    }
+  } catch (error) {
+    /* storage blocked */
+  }
+  var current = apply(nextLook(last))
+
+  function fetchPhoto(look) {
     var image = new Image()
     image.decoding = 'async'
-    image.src = heroPhoto(palette)
+    image.src = heroPhoto(look)
     return image
   }
 
@@ -75,7 +93,7 @@
   // The colours wait for the new photo (up to 1.5s), so the two change together
   // instead of the colours switching while the old photo, or none, still shows.
   window.mklabsFlipPalette = function () {
-    var next = other(current)
+    var next = nextLook(current)
     var image = fetchPhoto(next)
     var done = false
     function flip() {
@@ -91,15 +109,15 @@
     }
   }
 
-  // the next refresh, or the next return to the home page, shows the other
-  // palette: once this page has loaded and the phone is idle, fetch that
-  // palette's photo into the cache so the switch is instant. Skipped for
+  // the next refresh, or the next return to the home page, shows the next
+  // look: once this page has loaded and the phone is idle, fetch that
+  // look's photo into the cache so the switch is instant. Skipped for
   // visitors who have asked to save data.
   window.addEventListener('load', function () {
     var connection = navigator.connection
     if (connection && connection.saveData) return
     var fetchOther = function () {
-      fetchPhoto(other(current))
+      fetchPhoto(nextLook(current))
     }
     if (window.requestIdleCallback) window.requestIdleCallback(fetchOther, { timeout: 5000 })
     else setTimeout(fetchOther, 2000)

@@ -111,8 +111,8 @@ export default function Home() {
             two-thirds on a wide screen, always fading into the page colour at its edges */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {/* a background, not an <img>, so only the photo for this visit's
-              palette is downloaded: public/theme.js picks it (purple or teal,
-              at the right size) and passes it in as --hero-photo */}
+              look is downloaded: public/theme.js picks it (the portal or the
+              arch, purple or teal, at the right size) and passes it in as --hero-photo */}
           <div className="hero-photo hero-in absolute right-0 top-[-9svh] h-[68svh] w-full bg-cover bg-no-repeat bg-[position:45%_30%] wide:top-0 wide:h-full wide:w-[64%] wide:bg-[position:46%_42%]" />
           {/* phone: the picture fades out beneath the doorway, where the words begin */}
           <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent via-paper/90 via-70% to-paper wide:hidden dark:via-hero-night/50 dark:via-50% dark:to-hero-night" />
