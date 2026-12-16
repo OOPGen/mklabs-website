@@ -466,7 +466,9 @@ preview are all made from it too.
 
 The home page hero picture — the mouse with the glowing portal and stairs —
 is `brand/hero-portal-original.png` (1024×1536), served as
-`public/hero-portal.webp`, `-768.webp` and `-640.webp`. The navy & teal palette
+`public/hero-portal. The site moves on to the next look on every visit, on each return
+to the home page and every 10 seconds (not for visitors who ask for reduced
+motion); the colours fade across and the home picture dissolves into the next.webp`, `-768.webp` and `-640.webp`. The navy & teal palette
 uses `brand/hero-portal-teal.png` — the same picture with its purple and pink
 light turned teal — served as `public/hero-portal-teal*.webp` at the same three
 widths. `public/theme.js` picks the one for the visit's palette and screen and
