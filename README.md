@@ -479,7 +479,10 @@ toward each palette that keeps the moon's warm light), served as
 `public/hero-arch-purple.webp`, `public/hero-arch-teal.webp` and their
 `-640.webp` versions. Each switch flips the palette and every other switch the
 picture too, so visitors go round purple portal, teal arch, purple arch, teal
-portal.
+portal. The site moves on to the next look on every visit, on each
+return to the home page and every 10 seconds (not for visitors who ask for
+reduced motion); the colours fade across and the home picture dissolves into
+the next.
 
 Its colours are theme tokens, and every page is built from them:
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { getProduct, platform, products } from '../data/products.js'
@@ -100,6 +100,19 @@ export default function Home() {
     homeShownBefore = true
   }, [key])
 
+  /* each new look (public/theme.js, every 10 seconds) is animated in: the
+     old picture is laid over the new one and dissolves away (src/index.css) */
+  const [change, setChange] = useState(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const onLook = (event) => {
+      const { previous, previousKind } = event.detail || {}
+      if (previous) setChange({ previous, previousKind, id: Date.now() })
+    }
+    window.addEventListener('mklabs:look', onLook)
+    return () => window.removeEventListener('mklabs:look', onLook)
+  }, [])
+
   return (
     /* Follows the site's theme: pale by day, the logo's black by night. The
        platform and closing cards stay dark in both, as feature panels. */
@@ -113,7 +126,22 @@ export default function Home() {
           {/* a background, not an <img>, so only the photo for this visit's
               look is downloaded: public/theme.js picks it (the portal or the
               arch, purple or teal, at the right size) and passes it in as --hero-photo */}
-          <div className="hero-photo hero-in absolute right-0 top-[-9svh] h-[68svh] w-full bg-cover bg-no-repeat bg-[position:45%_30%] wide:top-0 wide:h-full wide:w-[64%] wide:bg-[position:46%_42%]" />
+          <div className="hero-in absolute right-0 top-[-9svh] h-[68svh] w-full overflow-hidden wide:top-0 wide:h-full wide:w-[64%]">
+            <div
+              key={change ? change.id : 'first'}
+              className={`hero-photo absolute inset-0 bg-cover bg-no-repeat bg-[position:45%_30%] wide:bg-[position:46%_42%] ${change ? 'hero-arrive' : ''}`}
+            />
+            {change && (
+              <>
+                <div
+                  key={`leave-${change.id}`}
+                  className={`hero-leaving was-${change.previousKind} absolute inset-0 bg-cover bg-no-repeat`}
+                  style={{ backgroundImage: `url(${change.previous})` }}
+                />
+                <div key={`sweep-${change.id}`} className="hero-sweep absolute inset-0" />
+              </>
+            )}
+          </div>
           {/* phone: the picture fades out beneath the doorway, where the words begin */}
           <div className="absolute inset-x-0 top-[24svh] h-[36svh] bg-gradient-to-b from-transparent via-paper/90 via-70% to-paper wide:hidden dark:via-hero-night/50 dark:via-50% dark:to-hero-night" />
           {/* desktop: the picture's left edge melts into the page beside it */}

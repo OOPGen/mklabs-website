@@ -5,8 +5,8 @@
  * inline scripts. Must stay tiny and must never throw.
  *
  * It also picks the colour palette, purple or navy & teal, flipping it on
- * every page load (and, through window.mklabsFlipPalette, each time a visitor
- * comes back to the home page). With it goes the home hero photo, which
+ * every page load, every 10 seconds and (through window.mklabsFlipPalette)
+ * each time a visitor comes back to the home page. With it goes the home hero photo, which
  * takes turns between two pictures, each tinted for the palette; it is
  * handed to the CSS as --hero-photo and, on the home page, downloaded
  * straight away.
@@ -49,7 +49,7 @@
     return '/hero-portal' + (look.palette === 'teal' ? '-teal' : '') + size + '.webp'
   }
 
-  function apply(look) {
+  function apply(look, previous) {
     if (look.palette === 'teal') root.classList.add('palette-teal')
     else root.classList.remove('palette-teal')
     if (look.photo === 'arch') root.classList.add('hero-arch')
@@ -64,6 +64,18 @@
       localStorage.setItem('mklabs-hero', look.photo)
     } catch (error) {
       /* storage blocked — the switch just is not remembered */
+    }
+    // tell the home page, which animates its picture from the old to the new
+    if (previous) {
+      try {
+        window.dispatchEvent(
+          new CustomEvent('mklabs:look', {
+            detail: { photo: heroPhoto(look), previous: heroPhoto(previous), previousKind: previous.photo }
+          })
+        )
+      } catch (error) {
+        /* very old browser: the picture just switches */
+      }
     }
     return look
   }
@@ -89,24 +101,44 @@
     return image
   }
 
-  // the home page calls this when a visitor comes back to it (src/pages/Home.jsx).
-  // The colours wait for the new photo (up to 1.5s), so the two change together
-  // instead of the colours switching while the old photo, or none, still shows.
+  // moves the site on to the next look: on a return to the home page
+  // (src/pages/Home.jsx) and every 10 seconds. The colours fade across for a
+  // second (html.palette-fading, src/index.css). On the home page they wait
+  // for the new photo (up to 1.5s), so the two change together instead of
+  // the colours switching while the old photo, or none, still shows.
+  var fading = 0
   window.mklabsFlipPalette = function () {
     var next = nextLook(current)
-    var image = fetchPhoto(next)
     var done = false
     function flip() {
       if (done) return
       done = true
-      current = apply(next)
+      root.classList.add('palette-fading')
+      clearTimeout(fading)
+      fading = setTimeout(function () {
+        root.classList.remove('palette-fading')
+      }, 1100)
+      current = apply(next, current)
+      // and fetch the photo after it, ready for the next switch
+      if (location.pathname === '/') fetchPhoto(nextLook(current))
     }
+    if (location.pathname !== '/') return flip()
+    var image = fetchPhoto(next)
     if (image.complete) flip()
     else {
       image.onload = flip
       image.onerror = flip
       setTimeout(flip, 1500)
     }
+  }
+
+  // every 10 seconds, while the tab is in view; not for visitors who ask
+  // their device for reduced motion, who see a new look on each visit instead
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduce) {
+    setInterval(function () {
+      if (!document.hidden) window.mklabsFlipPalette()
+    }, 10000)
   }
 
   // the next refresh, or the next return to the home page, shows the next
