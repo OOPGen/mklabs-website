@@ -6,6 +6,8 @@ import { initAnalytics } from './analytics.js'
 import { installRipple } from './ripple.js'
 // self-hosted, so no third-party font request and it caches with the build
 import '@fontsource-variable/instrument-sans'
+// the MKLabs name in the top bar
+import '@fontsource-variable/sora'
 import './index.css'
 
 const app = (
