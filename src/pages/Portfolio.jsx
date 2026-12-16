@@ -5,6 +5,7 @@ import BrandGlow from '../components/BrandGlow.jsx'
 import Button from '../components/Button.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section, { Container, SectionHead } from '../components/Section.jsx'
+import LogoWatermark from '../components/LogoWatermark.jsx'
 
 /**
  * Michael's personal portfolio, for employers and recruiters. Linked from the
@@ -43,6 +44,7 @@ export default function Portfolio() {
       {/* -mt-20 lets the header run up behind the floating bar */}
       <header className="relative -mt-20 overflow-hidden bg-paper px-5 pb-16 pt-32 text-night dark:bg-void dark:text-lavender sm:px-8 sm:pb-24 sm:pt-36 short:pb-10 short:pt-24">
         <BrandGlow strength="strong" />
+        <LogoWatermark className="-right-[18%] top-24 w-[115vw] sm:-right-[6%] sm:top-1/2 sm:w-[min(760px,70vw)] sm:-translate-y-1/2" />
         <Container className="relative">
           <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div className="order-2 lg:order-1">
