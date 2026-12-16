@@ -292,6 +292,37 @@ html.palette-teal {
 }
 .hero-in { animation: hero-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* the home hero's entrance (src/pages/Home.jsx), from the first paint of the
+   prerendered page: the headline's words fall gently into place one after
+   another, each coming out of a soft blur; the line beneath drifts down after
+   them, and the buttons rise in last. `backwards` leaves nothing behind once
+   it has played. Shown once per load: .hero-entered skips it on a return. */
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translate3d(0, -0.5em, 0); filter: blur(12px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes hero-fade-down {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(150ms + var(--word, 0) * 95ms);
+}
+.hero-subtitle { animation: hero-fade-down 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.75s backwards; }
+.hero-actions  { animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s backwards; }
+.hero-entered .hero-word,
+.hero-entered .hero-subtitle,
+.hero-entered .hero-actions { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-subtitle, .hero-actions { animation: none !important; }
+}
+
 /* when the look changes (every 10s, public/theme.js) the colours fade across
    instead of jumping; gradients cannot fade and simply switch */
 html.palette-fading,
