@@ -136,18 +136,14 @@ const chunkFor = (name) => {
 }
 const splitChunks = { '/admin': chunkFor('Admin') }
 
-/* the home page opens on a full-screen picture: ask for it with the HTML,
-   not after the app has loaded and rendered the hero */
-const heroPreload =
-  '  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/hero-portal.webp"' +
-  ' imagesrcset="/hero-portal-640.webp 640w, /hero-portal-768.webp 768w, /hero-portal.webp 1024w"' +
-  ' imagesizes="(min-width: 1024px) 64vw, (orientation: landscape) and (min-width: 640px) 64vw, 100vw" />\n</head>'
+/* the home page's hero photo is preloaded by public/theme.js, which knows
+   which of the two palettes this visit uses */
 
 for (const route of prerenderRoutes) {
   // the dashboard is private and loads its data after sign-in: nothing to prerender
   let html = await page({ path: route, ssr: route !== '/admin' })
   if (splitChunks[route]) html = html.replace('</head>', splitChunks[route])
-  if (route === '/') html = html.replace('</head>', `${verification}${heroPreload}`)
+  if (route === '/') html = html.replace('</head>', `${verification}</head>`)
   write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, html)
 }
 
