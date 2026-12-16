@@ -98,15 +98,8 @@ export default function Nav() {
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-5 sm:px-8 lg:px-10">
           {/* brand */}
-          <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="MKLabs home">
-            <img
-              src="/mklabs-logo-128.webp"
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-[22%]"
-            />
-            <span className="text-[19px] font-bold tracking-tight text-night dark:text-white">MKLabs</span>
+          <Link to="/" className="shrink-0 font-brand text-[22px] font-bold leading-none tracking-[-0.03em] text-night dark:text-white" aria-label="MKLabs home">
+            MK<span className="logo-gradient-text">Labs</span>
           </Link>
 
           {/* desktop links */}

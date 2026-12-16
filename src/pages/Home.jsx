@@ -16,6 +16,7 @@ import Promotions from '../components/Promotions.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Container } from '../components/Section.jsx'
 import Magnetic from '../components/Magnetic.jsx'
+import LogoWatermark from '../components/LogoWatermark.jsx'
 
 const pos = getProduct('pos')
 
@@ -123,6 +124,12 @@ export default function Home() {
           {/* a trace of the logo's colour behind the words */}
           <div className="orb-a absolute -bottom-[20%] -left-[15%] h-[min(640px,110vw)] w-[min(640px,110vw)] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-violet)/0.22),transparent_68%)] blur-3xl" />
         </div>
+        {/* the logo watermark, behind the words: under the photo on a phone,
+            to its left on a wide screen */}
+        <LogoWatermark
+          fade={false}
+          className="opacity-50 -left-[12%] top-[40svh] w-[110vw] wide:-left-[6%] wide:top-[16%] wide:w-[min(720px,52vw)] short:hidden"
+        />
 
         <Container className="relative flex flex-1 flex-col justify-end pb-10 pt-[38svh] wide:justify-center wide:pt-32 short:pb-6 short:pt-24 lg:pb-16">
           <div className="max-w-2xl">
