@@ -189,7 +189,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-night/10 bg-white p-6 text-night sm:p-8 dark:border-white/10 dark:bg-white/5 dark:text-lavender">
+    <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-night/10 bg-white p-6 text-night sm:p-8 dark:border-white/10 dark:bg-ink-2/90 dark:text-lavender">
       <h2 className="text-xl font-bold">Request a demo or a quote</h2>
       <p className="mt-1.5 text-sm text-night/60 dark:text-lavender/60">
         Tell us what you need. Fields marked * are required.
